@@ -1,0 +1,17 @@
+<div class="row">
+    <div class="col-sm-6">
+       <!-- Placeholder static text, can be dynamic later -->
+       Items 1 to 15 of 150 total
+    </div>
+    <div class="col-sm-6 text-right">
+       <ul class="pagination">
+          @for (page of pages; track page) {
+             <li [class.active]="page === currentPage">
+               <a href="javascript:void(0)" (click)="onPageClick(page)">{{ page }}</a>
+             </li>
+          }
+          <!-- Optional Next Arrow logic can be added -->
+          <li><a href="javascript:void(0)" (click)="onPageClick(currentPage + 1)"><i class="arrow_carrot-right"></i></a></li>
+       </ul>
+    </div>
+ </div>

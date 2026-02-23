@@ -1,0 +1,46 @@
+<aside class="profile-sidebar">
+  <div class="sidebar-user-card">
+    <div class="sidebar-avatar">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+      </svg>
+    </div>
+    <div>
+      <span class="sidebar-hello">Hello,</span>
+      <strong class="sidebar-name">{{ displayName }}</strong>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <!-- MY ORDERS -->
+    <div class="sidebar-nav-item sidebar-nav-group">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+        <rect x="9" y="3" width="6" height="4" rx="1"/>
+        <path d="M9 12h6M9 16h4"/>
+      </svg>
+      <a routerLink="/orders" class="sidebar-nav-label">MY ORDERS</a>
+      <svg class="sidebar-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 0 1 .02-1.06L11.168 10 7.23 6.29a.75.75 0 1 1 1.04-1.08l4.5 4.25a.75.75 0 0 1 0 1.08l-4.5 4.25a.75.75 0 0 1-1.06-.02Z"/>
+      </svg>
+    </div>
+
+    <!-- ACCOUNT SETTINGS -->
+    <div class="sidebar-section-heading">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+      </svg>
+      <span>ACCOUNT SETTINGS</span>
+    </div>
+    <ul class="sidebar-sub-nav">
+      <li routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <a routerLink="/profile">Profile Information</a>
+      </li>
+      <li routerLinkActive="active">
+        <a routerLink="/profile/addresses">Manage Addresses</a>
+      </li>
+    </ul>
+  </nav>
+</aside>

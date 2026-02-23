@@ -1,0 +1,188 @@
+      <!-- top bar begin -->
+      <div id="top-bar">
+         <div class="container">
+            <div class="pull-left left-top-bar">
+               <div id="lang">
+                  <ul class="list-inline hidden-xs">
+                     <li>
+                        <a href="javascript:void(0)" class="active">English</a>   
+                     </li>
+                     <li>
+                        <a href="javascript:void(0)">French</a>   
+                     </li>
+                  </ul>
+               </div>
+               <div id="currencies">
+                  <ul class="list-inline hidden-xs">
+                     <li>
+                        <a href="javascript:void(0)" class="active">USD</a>   
+                     </li>
+                     <li>
+                        <a href="javascript:void(0)">EUR</a>   
+                     </li>
+                  </ul>
+               </div>
+               <div id="top-contacts">
+                  <ul class="list-inline">
+                     <li class="hidden-xs">
+                        <i class="icon-call-in"></i>
+                        <span>+ 1 (800) 2364 332 23 16</span>
+                     </li>
+                     <li class="hidden-xs">
+                        <a href="mailto:your@email.com">
+                           <i class="icon-envelope"></i>
+                           <span class="hidden-xs">your&#64;email.com</span>
+                        </a>
+                     </li>
+                  </ul>
+               </div>
+            </div>
+            <div class="pull-right">
+               <div id="user-top-bar">
+                  <ul class="list-inline">
+                     <li class="btn-group">
+                        <a routerLink="/cart" class="pm_item visible-xs">
+                           <i class="icon-bag"></i> ({{ cartService.itemCount() }})
+                        </a>
+                     </li>
+                      @if (authService.isAuthenticated()) {
+                      <li class="btn-group account-dropdown-wrapper">
+                           <a href="javascript:void(0)" class="pm_item account-trigger" title="Account">
+                              <i class="icon-user"></i>
+                              <span class="hidden-sm hidden-xs">{{ authService.currentUser()?.name }}</span>
+                              <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg>
+                           </a>
+                           <div class="account-dropdown-menu">
+                              <div class="account-dropdown-header">Your Account</div>
+                              <ul class="account-menu-list">
+                                 <li>
+                                    <a routerLink="/profile" class="account-menu-item">
+                                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                                       My Profile
+                                    </a>
+                                 </li>
+                                 <li>
+                                    <a href="javascript:void(0)" class="account-menu-item">
+                                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+                                       Orders
+                                    </a>
+                                 </li>
+                                 <li>
+                                    <a routerLink="/profile/addresses" class="account-menu-item">
+                                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.657 16.657 13.414 20.9a1.998 1.998 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0z"/><path d="M15 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
+                                       Saved Addresses
+                                    </a>
+                                 </li>
+                                 <li>
+                                    <a href="javascript:void(0)" class="account-menu-item">
+                                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                                       Wishlist
+                                    </a>
+                                 </li>
+                                 <li>
+                                    <a href="javascript:void(0)" class="account-menu-item">
+                                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+                                       Saved Cards
+                                    </a>
+                                 </li>
+                              </ul>
+                              <div class="account-dropdown-footer">
+                                 <button type="button" class="account-logout-btn" (click)="onLogout()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                    Logout
+                                 </button>
+                              </div>
+                           </div>
+                      </li>
+                      } @else {
+                      <li class="btn-group dropdown">
+                         <a  routerLink="/login" class="pm_item" title="login">
+                            <i class="icon-login"></i>
+                            <span class="hidden-sm hidden-xs">Login</span>
+                         </a>
+                      </li>
+                      }
+                  </ul>
+               </div>
+            </div>
+
+         </div>
+      </div>
+      <!-- top bar end -->
+      <!-- header bar begin -->
+      <div id="header-bar">
+         <div class="container">
+            <div class="row">
+               <div id="header-logo" class="col-md-6 col-sm-12">
+                  <a routerLink="/home">
+                     <img src="assets/images/logo.svg" class="logo hidden-xs" alt="Shop+">
+                     <img src="assets/images/logo.svg" class="logo center-block visible-xs hidden-sm" alt="Shop+">
+                  </a>
+               </div>
+               <div class="col-md-3 top-search-box hidden-sm hidden-xs">
+                  <form action="/" method="post">
+                     <div class="required form-group">
+                        <input type="text" name="search_query" placeholder="Search" class="placeholder-fix top-search" autocomplete="off">
+                        <button><i class="icon_search field-icon"></i></button>
+                     </div>
+                  </form>
+               </div>
+               <div class="col-md-3 hidden-sm hidden-xs">
+                  <div id="shopping-cart-wrapper" class="dropdown">
+                     <a routerLink="/cart" class="shp-ca" data-toggle="dropdown">
+                        <div class="s-bag-1">
+                           <i class="icon-bag"></i>
+                        </div>
+                        <div class="s-cart-pan">
+                           <div class="s-bag-2">
+                              <span class="dd-products-count">{{ cartService.itemCount() }}</span> item(s) / <span class="active dd-products-price">${{ cartService.cartTotal() }}</span>
+                           </div>
+                        </div>
+                     </a>
+                     <div class="dropdown-menu dropdown-menu-right larger text-left" role="menu">
+                         <!-- Simplified Cart Dropdown -->
+                        <div class="dd-wrapper">
+                           <div class="row no-gutter">
+                              <div class="col-xs-6">
+                                 <a routerLink="/cart" class="btn btn-md btn-third-col btn-w100">View Cart</a>
+                              </div>
+                              <div class="col-xs-6">
+                                 <a routerLink="/checkout" class="btn btn-md btn-third-col btn-w100">Checkout</a>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- header bar end -->
+      <!-- main menu begin -->
+      <div class="top-menu">
+         <div class="container">
+            <nav class="main-menu">
+               <ul class="nav-menu">
+                  <li class="nav-item">
+                     <a routerLink="/home"><i class="icon-screen-desktop"></i> Home</a>
+                  </li>
+                  <li class="nav-item">
+                     <a routerLink="/shop"><span><i class="icon-user"></i>Shop</span></a>
+                  </li>
+                  <li class="nav-item">
+                     <a routerLink="/checkout"><span><i class="icon-user-female"></i> Checkout</span></a>
+                  </li>
+                  <li class="nav-item">
+                     <a routerLink="/cart"><span><i class="icon-screen-desktop"></i> Cart</span></a>
+                  </li>
+                  <li class="nav-item">
+                     <a href="javascript:void(0)"><span><i class="icon-pencil"></i> Blog</span></a>
+                  </li>
+                  <li class="nav-item">
+                     <a href="javascript:void(0)"><span><i class="icon-call-in"></i> Contact Us</span></a>
+                  </li>
+               </ul>
+            </nav>
+         </div>
+      </div>
+      <!-- main menu end -->

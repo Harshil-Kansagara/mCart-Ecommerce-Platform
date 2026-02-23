@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="MCart.Services.User.API/MCart.Services.User.Web.API.csproj" />
+  <Project Path="MCart.Services.User.Data/MCart.Services.User.Data.csproj" Id="6b886ee7-3ede-4886-954f-ce0197aff826" />
+  <Project Path="MCart.Services.User.DTOs/MCart.Services.User.DTOs.csproj" Id="a892d2cb-9cef-4933-b026-70219e00cf5a" />
+  <Project Path="MCart.Services.User.Services/MCart.Services.User.Services.csproj" Id="710d6c96-5a1e-4833-ac48-292e57ea1b3f" />
+  <Project Path="MCart.Services.User.Shared/MCart.Services.User.Shared.csproj" Id="adf62483-1383-4e62-81d2-594a3e05df59" />
+  <Project Path="MCart.Services.User.Utils/MCart.Services.User.Utils.csproj" Id="8b93d392-4f80-41b8-aed2-e03a224d931a" />
+</Solution>

@@ -1,0 +1,279 @@
+<div class="pg-body">
+   <section id="home1-slider">
+      <div class="home1-slider rslides-container loading">
+         <ul class="rslides">
+            <li style="display:block; float:left; position:relative; opacity:1; z-index:2; transition:opacity 500ms ease-in-out;">
+               <img src="assets/images/home-1/slides/1-bg.jpg" alt="">
+               <div class="slider-container">
+                  <div class="rslide-caption-1">
+                     <span class="sc1-year">2016</span>
+                     <span>Summer</span>
+                     <span>Collection</span>
+                  </div>
+                  <div class="rslide-caption-2 hidden-xs">
+                     UPGRADE YOUR STYLE WITS US ALL THE FASHION TRENDS  YOU NEED THIS SEASON  FILL YOUR CLOSET  RIGHT NOW
+                  </div>
+                  <button class="rslide-button-1 hidden-xs">Go to the collection </button>
+               </div>
+            </li>
+         </ul>
+      </div>
+   </section>
+
+   <div class="bottom-line">
+      <div class="container">
+         <div class="gap-30"></div>
+         <div class="row">
+            <div class="col-md-4 text-center">
+               <a href="javascript:void(0)" class="img-fade-hover"><img src="assets/images/home-1/banner-1.jpg" alt=""></a>
+               <div class="gap-30"></div>
+            </div>
+            <div class="col-md-4 text-center">
+               <a href="javascript:void(0)" class="img-fade-hover"><img src="assets/images/home-1/banner-2.jpg" alt=""></a>
+               <div class="gap-30"></div>
+            </div>
+            <div class="col-md-4 text-center">
+               <a href="javascript:void(0)" class="img-fade-hover"><img src="assets/images/home-1/banner-3.jpg" alt=""></a>
+               <div class="gap-30"></div>
+            </div>
+         </div>
+         <div class="gap-30"></div>
+      </div>
+   </div>
+
+   <div class="container">
+      <div class="gap-50"></div>
+      <div class="text-center">
+         <ul class="product-categories moving-hover-line" role="tablist">
+            <li class="active"><a href="#pl-new-products" role="tab" data-toggle="tab">New Products</a></li>
+            <li><a href="#pl-featured" role="tab" data-toggle="tab">Featured</a></li>
+            <li><a href="#pl-special" role="tab" data-toggle="tab">Special</a></li>
+            <li><a href="#pl-bestsellers" role="tab" data-toggle="tab">Bestsellers</a></li>
+            <li class="hover-line"></li>
+         </ul>
+      </div>
+      <div class="tab-content tab-no-style">
+         <!-- New Products Tab -->
+         <div class="tab-pane fade in active" id="pl-new-products">
+            <div class="products-list pl-carousel">
+               <ul class="pl-pages">
+                  <li class="active">
+                     <div class="row">
+                        @for (product of products$ | async; track product.id) {
+                            <div class="col-md-3 col-sm-6 pl-item">
+                                <app-product-card [product]="product"></app-product-card>
+                            </div>
+                        }
+                     </div>
+                  </li>
+               </ul>
+            </div>
+         </div>
+         <!-- Featured Tab -->
+         <div class="tab-pane fade" id="pl-featured">
+            <div class="products-list pl-carousel">
+               <ul class="pl-pages">
+                  <li class="active">
+                     <div class="row">
+                        @for (product of featuredProducts$ | async; track product.id) {
+                            <div class="col-md-3 col-sm-6 pl-item">
+                                <app-product-card [product]="product"></app-product-card>
+                            </div>
+                        }
+                     </div>
+                  </li>
+               </ul>
+            </div>
+         </div>
+         <!-- Special Tab -->
+         <div class="tab-pane fade" id="pl-special">
+            <div class="products-list pl-carousel">
+               <ul class="pl-pages">
+                  <li class="active">
+                     <div class="row">
+                        @for (product of specialProducts$ | async; track product.id) {
+                            <div class="col-md-3 col-sm-6 pl-item">
+                                <app-product-card [product]="product"></app-product-card>
+                            </div>
+                        }
+                     </div>
+                  </li>
+               </ul>
+            </div>
+         </div>
+         <!-- Bestsellers Tab -->
+         <div class="tab-pane fade" id="pl-bestsellers">
+            <div class="products-list pl-carousel">
+               <ul class="pl-pages">
+                  <li class="active">
+                     <div class="row">
+                        @for (product of bestsellerProducts$ | async; track product.id) {
+                            <div class="col-md-3 col-sm-6 pl-item">
+                                <app-product-card [product]="product"></app-product-card>
+                            </div>
+                        }
+                     </div>
+                  </li>
+               </ul>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="bottom-line">
+      <div class="container">
+         <div class="row">
+            <div class="col-md-6 col-lg-5">
+               <div class="most-popular-box box-with-pager mobile-collapse">
+                  <div class="title-type-1 mobile-collapse-header">
+                     WHAT OUR CLIENTS SAY
+                  </div>
+                  <div class="mobile-collapse-body">
+                     <ul class="vertical-bx-1">
+                        <li>
+                            @for (item of testimonials$ | async; track item.name) {
+                           <div class="client-item">
+                              <figure>
+                                 <img [src]="item.image" [alt]="item.name" class="">
+                              </figure>
+                              <div class="ci-body">
+                                 <p>{{ item.text }}</p>
+                                 <p><span class="ci-name">{{ item.name }}</span> – {{ item.title }}</p>
+                              </div>
+                           </div>
+                           }
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+            <div class="col-md-6 col-lg-5 col-lg-offset-2">
+               <div class="most-popular-box box-with-pager mobile-collapse">
+                  <div class="title-type-1 mobile-collapse-header">
+                     OUR BRANDS
+                  </div>
+                  <div class="mobile-collapse-body">
+                     <ul class="vertical-bx-1">
+                        <li>
+                           <div class="brands-list">
+                              @for (brand of brands$ | async; track brand.name) {
+                              <div class="bl-item">
+                                 <a href="javascript:void(0)" class="bl-item-inner">      
+                                    <img [src]="brand.image" [alt]="brand.name">
+                                 </a>
+                              </div>
+                              }
+                           </div>
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="gap-30"></div>
+      </div>
+   </div>
+
+   <div class="bottom-line">
+      <div class="container">
+         <div class="gap-60"></div>
+         <div class="news-list mobile-collapse">
+            <h2 class="news-title mobile-collapse-header">OUR LATEST NEWS</h2>
+            <div class="row news-container mobile-collapse-body">
+               @for (post of posts$ | async; track post.id) {
+               <div class="col-md-4 col-sm-6 news-item">
+                  <a href="javascript:void(0)" class="img-zoom-link"><i class="icon-plus"></i><img [src]="post.image" [alt]="post.title"></a>
+                  <div class="ni-body">
+                     <h3 class="ni-title"><a href="javascript:void(0)">{{ post.title }}</a></h3>
+                     <hr class="ni-title-line">
+                     <p>{{ post.excerpt }}</p>
+                     <span class="ni-info">
+                        <span class="ni-date"><i class="icon_calendar"></i>{{ post.date }}</span>
+                        <span class="ni-commments"><i class="icon_comment_alt"></i>{{ post.comments }} comments</span>
+                     </span>
+                  </div>
+               </div>
+               }
+            </div>
+         </div>
+         <div class="gap-70"></div>
+      </div>
+   </div>
+
+   <div class="bottom-line">
+      <div class="container">
+         <div class="gap-60"></div>
+         <div class="row">
+            <div class="col-sm-4">
+               <div class="services-item">
+                  <p class="si-icon"><i class="icon-like"></i></p>
+                  <h3 class="si-title"><a href="javascript:void(0)">Free Shipping</a></h3>
+                  <hr class="si-line">
+                  <p class="si-content">Lorem ipsum dolor sit amet, adipisicing elit, sed do eiusmod tempor enim ad minim  nostrud exercitation ullamco consequat.</p>
+               </div>
+            </div>
+            <div class="col-sm-4">
+               <div class="services-item">
+                  <p class="si-icon"><i class="icon_currency"></i></p>
+                  <h3 class="si-title"><a href="javascript:void(0)">Back Guarantee</a></h3>
+                  <hr class="si-line">
+                  <p class="si-content">Lorem ipsum dolor sit amet, adipisicing elit, sed do eiusmod tempor enim ad minim  nostrud exercitation ullamco consequat.</p>
+               </div>
+            </div>
+            <div class="col-sm-4">
+               <div class="services-item">
+                  <p class="si-icon"><i class="icon-speedometer"></i></p>
+                  <h3 class="si-title"><a href="javascript:void(0)">Fastest Delivery</a></h3>
+                  <hr class="si-line">
+                  <p class="si-content">Lorem ipsum dolor sit amet, adipisicing elit, sed do eiusmod tempor enim ad minim  nostrud exercitation ullamco consequat.</p>
+               </div>
+            </div>
+         </div>
+         <div class="gap-30"></div>
+      </div>
+   </div>
+
+   <div class="bottom-line">
+      <div class="container">
+         <div class="gap-60"></div>
+         <div class="row">
+             <div class="col-md-12 text-center">
+                 <h3 class="title-type-1">FOLLOW US ON INSTAGRAM</h3>
+                 <div class="gap-20"></div>
+                 <div class="instagram-feed">
+                     <!-- Placeholder for Instagram Feed -->
+                     <ul class="list-inline">
+                         <li><a href="javascript:void(0)"><img src="assets/images/home-1/gallery/1.jpg" alt="Insta" style="width: 150px;"></a></li>
+                         <li><a href="javascript:void(0)"><img src="assets/images/home-1/gallery/2.jpg" alt="Insta" style="width: 150px;"></a></li>
+                         <li><a href="javascript:void(0)"><img src="assets/images/home-1/gallery/3.jpg" alt="Insta" style="width: 150px;"></a></li>
+                         <li><a href="javascript:void(0)"><img src="assets/images/home-1/gallery/4.jpg" alt="Insta" style="width: 150px;"></a></li>
+                         <li><a href="javascript:void(0)"><img src="assets/images/home-1/gallery/5.jpg" alt="Insta" style="width: 150px;"></a></li>
+                     </ul>
+                 </div>
+             </div>
+         </div>
+         <div class="gap-30"></div>
+      </div>
+   </div>
+
+   <section>
+      <div class="container">
+         <div class="gap-80"></div>
+         <div class="row subscribe">
+            <div class="col-md-6 col-sm-12">
+               <h3><span class="icon-envelope"></span>SUBSCRIBE FOR OUR NEWSLETTER</h3>
+            </div>
+            <div class="col-md-6 col-sm-12">
+               <form action="/">
+                  <div class="required form-group search col-sm-8 col-xs-12">
+                     <input type="text" class="placeholder-fix" placeholder="Enter your e-mail adress">
+                  </div>
+                  <div class="col-sm-4 col-xs-12">
+                        <input type="submit" class="btn btn-sec-col" value="SUBSCRIBE">   
+                  </div>
+               </form>
+            </div>
+         </div>
+      </div>
+   </section>
+</div>

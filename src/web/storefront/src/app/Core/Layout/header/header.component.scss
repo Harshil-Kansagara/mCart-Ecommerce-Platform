@@ -1,0 +1,143 @@
+/* =============================================
+   Account Dropdown – hover-triggered
+   ============================================= */
+.account-dropdown-wrapper {
+  position: relative;
+
+  &:hover .account-dropdown-menu,
+  .account-dropdown-menu:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+}
+
+.account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+
+  .chevron-icon {
+    margin-left: 2px;
+    transition: transform 0.2s ease;
+  }
+}
+
+.account-dropdown-wrapper:hover .chevron-icon {
+  transform: rotate(180deg);
+}
+
+/* Dropdown panel */
+.account-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  z-index: 9999;
+
+  /* Animate in */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+
+  /* Arrow pointer */
+  &::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    right: 20px;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-left: 1px solid #e8e8e8;
+    border-top: 1px solid #e8e8e8;
+    transform: rotate(45deg);
+  }
+}
+
+.account-dropdown-header {
+  padding: 14px 18px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* Menu items */
+.account-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+
+  li + li {
+    border-top: 1px solid #f5f5f5;
+  }
+}
+
+.account-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px;
+  font-size: 13.5px;
+  color: #333;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: #666;
+    transition: color 0.15s ease;
+  }
+
+  &:hover {
+    background: #f7f7f7;
+    color: #000;
+    text-decoration: none;
+
+    svg {
+      color: #111;
+    }
+  }
+}
+
+/* Logout footer */
+.account-dropdown-footer {
+  border-top: 1px solid #f0f0f0;
+  padding: 8px 10px;
+}
+
+.account-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 8px;
+  background: none;
+  border: none;
+  font-size: 13.5px;
+  color: #c0392b;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.15s ease;
+
+  svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background: #fdf0ee;
+  }
+}

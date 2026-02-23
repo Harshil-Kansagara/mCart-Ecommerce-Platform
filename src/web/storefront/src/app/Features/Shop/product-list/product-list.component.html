@@ -1,0 +1,142 @@
+<!-- page header begin -->
+<div class="pg-header">
+   <div class="container">
+      <div class="row">
+         <div class="col-sm-6 title">
+            <h1>Category</h1>
+         </div>
+         <div class="col-sm-6 b-crumbs-block">
+            <div class="b-crumbs text-right"><a routerLink="/">Home</a> <i class="arrow_carrot-right"></i> Category</div>
+         </div>
+      </div>
+   </div>
+</div>
+<!-- page header end -->
+
+<!-- page body content begin -->
+<div class="pg-body">
+   <div class="container">
+      <div class="gap-70 hidden-xs"></div>
+      <div class="row">
+         <div class="col-md-9 col-md-push-3 cat-content">
+            <a href="javascript:void(0)"><img src="assets/images/category/banner.jpg" alt="Category Banner"></a>
+
+            <div class="cat-view-options">
+               <div class="row">
+                  <div class="col-md-4">
+                     <div class="row no-gutter form-group">
+                        <div class="col-md-4">
+                           <label class="cvo-label">Sort By</label>
+                        </div>
+                        <div class="col-md-8">
+                           <select class="form-control cvo-control s-styled hasCustomSelect" name="sortby">
+                              <option value="default">Default Sorting</option>
+                              <option value="price">Price</option>
+                              <option value="rating">Rating</option>
+                              <option value="popularity">Popularity</option>
+                           </select>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-3 col-lg-2">
+                     <div class="row no-gutter form-group">
+                        <div class="col-md-6">
+                           <label class="cvo-label">Show</label>
+                        </div>
+                        <div class="col-md-6">
+                           <select class="form-control cvo-control s-styled hasCustomSelect" name="items-per-page">
+                              <option value="12">12</option>
+                              <option value="18">18</option>
+                              <option value="24">24</option>
+                              <option value="33">33</option>
+                           </select>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-2 col-lg-2 cvo-availability-col">
+                     <div class="form-group">
+                        <select class="form-control cvo-control s-styled hasCustomSelect" name="avilability">
+                           <option value="">Avilability</option>
+                           <option value="available">Avilable</option>
+                           <option value="coming">Coming</option>
+                        </select>
+                     </div>
+                  </div>
+                  <div class="col-md-3 col-lg-4 text-right">
+                     <label class="cvo-label">View</label>
+                     <div class="cvo-view-type" role="tablist">
+                        <ul class="list-inline">
+                           <li [class.active]="viewMode() === 'grid'">
+                              <a href="javascript:void(0)" (click)="setViewMode('grid')" role="tab" class="cvo-grid">
+                                 <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+                                     width="14px" height="14px" viewBox="0 0 50 50" xml:space="preserve">
+                                    <rect x="0" y="0" width="20" height="20"/>
+                                    <rect x="30" y="0" width="20" height="20"/>
+                                    <rect x="0" y="30" width="20" height="20"/>
+                                    <rect x="30" y="30" width="20" height="20"/>
+                                 </svg>
+                              </a>
+                           </li>
+                           <li [class.active]="viewMode() === 'list'">
+                              <a href="javascript:void(0)" (click)="setViewMode('list')" role="tab" class="cvo-list">
+                                 <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+                                     width="14px" height="14px" viewBox="0 0 30.263 25.6" xml:space="preserve"
+                                    >
+                                    <rect width="7.732" height="6.398"/>
+                                    <rect y="9.6" width="7.732" height="6.4"/>
+                                    <rect y="19.199" width="7.732" height="6.398"/>
+                                    <rect x="10.933" y="9.602" width="19.33" height="6.4"/>
+                                    <rect x="10.933" y="19.199" width="19.33" height="6.4"/>
+                                    <rect x="10.933" width="19.33" height="6.4"/>
+                                 </svg>
+                              </a>
+                           </li>
+                        </ul>
+                     </div>
+                  </div>
+               </div>
+            </div> <!-- cat-view-options -->
+
+            <div class="cat-pagination">
+               <app-pagination [currentPage]="1" [totalPages]="5" (pageChange)="onPageChange($event)"></app-pagination>
+            </div>
+
+            <div class="tab-content tab-no-style">
+               @if (viewMode() === 'grid') {
+                  <div class="tab-pane fade in active" id="pl-grid">
+                     <div class="products-list">
+                        <div class="row">
+                           @for (item of products; track item.id) {
+                              <div class="col-md-4 col-sm-6 pl-item">
+                                 <app-product-card [product]="item"></app-product-card>
+                              </div>
+                           }
+                        </div>
+                     </div>
+                  </div>
+               } @else {
+                  <div class="tab-pane fade in active" id="pl-list">
+                    <div class="products-listview">
+                        <!-- Placeholder for list view or re-use grid items with different styles -->
+                        <!-- Ideally this would be a separate component or a modified card, but for now we reuse the loop logic or show a WIP message -->
+                         <div class="alert alert-info">List view is under construction. Please switch to Grid view.</div>
+                    </div>
+                  </div>
+               }
+            </div>
+
+            <div class="cat-pagination">
+                <app-pagination [currentPage]="1" [totalPages]="5" (pageChange)="onPageChange($event)"></app-pagination>
+            </div>
+
+
+         </div> <!-- cat-content -->
+         
+         <div class="col-md-3 col-md-pull-9 cat-sidebar">
+            <app-shop-sidebar></app-shop-sidebar>
+         </div> <!-- sidebar -->
+
+      </div>
+      <div class="gap-70"></div>
+   </div> <!-- container -->
+</div> <!-- pg-body -->

@@ -1,0 +1,26 @@
+<div class="pl-item"> <!-- This class comes from the theme for styling -->
+  <figure>
+     <a [routerLink]="['/product', product.id]">
+        <img [src]="'assets/' + product.imageUrl" alt="{{product.name}}">
+        <!-- Optional backside image logic can be added here -->
+     </a>
+     <label class="pl-badge" *ngIf="product.badge">{{product.badge}}</label>
+     <figcaption>
+        <a href="javascript:void(0)" class="pl-button pl-addcart" title="Add To Cart"><i class="icon-bag"></i></a>
+        <a [routerLink]="['/product', product.id]" class="pl-button pl-qview" title="View"><i class="icon-eye"></i></a>
+        <a href="javascript:void(0)" class="pl-button pl-compare" title="Compare"><i class="arrow_left-right_alt"></i></a>
+        <a href="javascript:void(0)" class="pl-button pl-wishlist" title="Add To Wish List"><i class="icon-heart"></i></a>
+     </figcaption>
+  </figure>
+  <div class="pl-caption">
+     <p class="pl-price-block">
+        <span class="pl-price-old" *ngIf="product.oldPrice">${{product.oldPrice}}</span>
+        <span class="pl-price">${{product.price}}</span>
+     </p>
+     <p class="pl-name">{{product.name}}</p>
+     <!-- Rating placeholder -->
+     <span class="stars-rating" *ngIf="product.rating">
+       <span class="stars"></span> <!-- Requires dynamic width logic for actual star count, skipped for POC -->
+     </span>
+  </div>
+</div>

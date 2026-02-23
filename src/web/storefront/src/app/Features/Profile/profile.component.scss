@@ -1,0 +1,271 @@
+/* =============================================
+   Profile Page Layout
+   ============================================= */
+
+/* ── Loading / Error States ── */
+.profile-loading,
+.profile-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: #888;
+  font-size: 14px;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #eee;
+  border-top-color: #2874f0;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.profile-error p { color: #c0392b; }
+
+/* ── Two-panel layout ── */
+.profile-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* ─── RIGHT CONTENT PANEL ─── */
+.profile-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.profile-section {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.profile-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+
+  h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #212121;
+    margin: 0;
+  }
+}
+
+/* Read-only field boxes (matching the design) */
+.profile-fields-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  .profile-field {
+    flex: 1;
+  }
+}
+
+.profile-field {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 12px 14px;
+  background: #fafafa;
+}
+
+.profile-field--email {
+  display: inline-block;
+  min-width: 240px;
+}
+
+.profile-field-value {
+  font-size: 14px;
+  color: #212121;
+
+  &.muted { color: #666; }
+}
+
+/* Gender radios */
+.profile-gender-label {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.profile-gender-options {
+  display: flex;
+  gap: 28px;
+}
+
+.gender-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #333;
+  cursor: default;
+
+  input[type="radio"] {
+    accent-color: #2874f0;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Status badge */
+.profile-status-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #eee;
+  color: #666;
+
+  &.active {
+    background: #e6f4ea;
+    color: #2e7d32;
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .profile-layout {
+    flex-direction: column;
+  }
+
+  .profile-sidebar {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* ── Edit mode ── */
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.profile-edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid #2874f0;
+  color: #2874f0;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: #2874f0;
+    color: #fff;
+  }
+}
+
+.profile-field-edit {
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.profile-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #d0d0d0;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #212121;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: #2874f0;
+    box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.1);
+  }
+
+  &::placeholder { color: #bbb; }
+}
+
+/* In edit mode rows, stack label + input side by side */
+.profile-fields-row {
+  .profile-field-edit {
+    flex: 1;
+  }
+}
+
+/* Save / Cancel action bar */
+.profile-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.save-error {
+  flex: 1;
+  font-size: 13px;
+  color: #c0392b;
+  margin: 0;
+}
+
+.btn-save {
+  padding: 10px 28px;
+  background: #2874f0;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+
+  &:hover:not(:disabled) { background: #1a5ec7; }
+  &:disabled { opacity: 0.6; cursor: default; }
+}
+
+.btn-cancel {
+  padding: 10px 22px;
+  background: none;
+  color: #555;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+
+  &:hover:not(:disabled) { border-color: #888; color: #111; }
+  &:disabled { opacity: 0.6; cursor: default; }
+}
+
+/* Make gender options clickable in edit mode */
+.gender-option {
+  cursor: pointer;
+  input[type="radio"]:not([disabled]) { cursor: pointer; }
+}

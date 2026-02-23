@@ -1,0 +1,84 @@
+# --- OS Specific ---
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+
+# --- IDE Specific (Visual Studio / VS Code / JetBrains) ---
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# --- .NET 10 / C# ---
+# Build results
+[Bb]in/
+[Oo]bj/
+# Native AOT artifacts
+*.node
+*.exe
+*.dll
+*.pdb
+*.apphost
+# Publishing
+publish/
+# Test results
+TestResults/
+# Performance Profiling
+*.vsp
+*.vspx
+*.sap
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+# Secrets (Crucial: Use GCP Secret Manager for Production)
+appsettings.json
+!appsettings.Development.json
+!appsettings.json
+secrets.json
+*.pfx
+*.certificate
+
+# --- Node.js / Angular ---
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+# Build artifacts
+*.js.map
+*.css.map
+
+# --- Terraform / IaC ---
+# Local state and plugins
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+*.tfvars.json
+# Logs
+*.log
+# Gcloud credentials (if stored locally)
+.gcp-credentials.json
+
+# --- Docker & Local Infrastructure ---
+# Ignore local DB data volumes (prevents checking in 5GB of Postgres data)
+/infrastructure/local/data/
+*.env
+.env.*
+!.env.example
+
+# --- Documentation ---
+# If using tools that generate docs locally
+/docs/_site/
