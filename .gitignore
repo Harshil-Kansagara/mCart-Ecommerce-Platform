@@ -41,10 +41,9 @@ TestResults/
 *.userosscache
 *.sln.docstates
 # Secrets (Crucial: Use GCP Secret Manager for Production)
-appsettings.json
-!appsettings.Development.json
-!appsettings.json
-secrets.json
+!**/appsettings.json
+**/appsettings.Development.json
+**/secrets.json
 *.pfx
 *.certificate
 

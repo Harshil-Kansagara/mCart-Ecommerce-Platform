@@ -1,0 +1,34 @@
+name: User Service CI/CD
+
+on:
+  push:
+    branches:
+      - 'master'
+    paths:
+      - 'src/api/user/**'
+      - 'MCart.sln'
+  
+  pull_request:
+    branches:
+      - "master"
+    paths:
+      - 'src/api/user/**'
+
+env:
+  PROJECT_ID: 'mcart-platform'
+  GAR_LOCATION: 'us-central1'
+  REPOSITORY: 'mcart-services'
+  SERVICE_NAME: 'user-service'
+  IMAGE_TAG: ${{ github.sha }}
+
+jobs:
+  call-template:
+    uses: ./.github/workflows/_dotnet-ci-template.yml
+    with:
+      service_name: 'user-service'
+      project_path: 'src/api/user/MCart.Services.User.API/MCart.Services.User.API.csproj'
+      region: 'us-central1'
+    secrets:
+      GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+      GCP_WIF_PROVIDER: ${{ secrets.GCP_WIF_PROVIDER }}
+      GCP_SA_EMAIL: ${{ secrets.GCP_SA_EMAIL }}
