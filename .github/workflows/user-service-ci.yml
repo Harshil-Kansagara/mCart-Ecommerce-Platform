@@ -23,6 +23,9 @@ env:
 
 jobs:
   call-template:
+    permissions:
+      contents: read
+      id-token: write 
     uses: ./.github/workflows/_dotnet-ci-template.yml
     with:
       service_name: 'user-service'
