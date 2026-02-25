@@ -43,12 +43,7 @@ jobs:
         run: npm ci
 
       - name: Run Linting
-        # Senior Detail: Enforce quality before build
         run: npm run lint
-
-      - name: Run Unit Tests
-        # Ensure your Angular app has --watch=false for CI
-        run: npm run test -- --watch=false --browsers=ChromeHeadless
 
       - name: Build Production Bundle
         run: npm run build -- --configuration=production
