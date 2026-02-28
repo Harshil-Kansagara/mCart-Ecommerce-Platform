@@ -1,0 +1,161 @@
+# PRIVATE SERVICE CONNECTIVITY (Required for Private IP Cloud SQL & Redis)
+resource "google_compute_global_address" "private_ip_address" {
+  name          = "mcart-private-ip-address"
+  purpose       = "VPC_PEERING"
+  address_type  = "INTERNAL"
+  prefix_length = 16
+  network       = google_compute_network.main.id
+}
+
+resource "google_service_networking_connection" "private_vpc_connection" {
+  network                 = google_compute_network.main.id
+  service                 = "servicenetworking.googleapis.com"
+  reserved_peering_ranges = [google_compute_global_address.private_ip_address.name]
+}
+
+# CLOUD SQL (PostgreSQL 16) - The Transactional System of Record
+resource "google_sql_database_instance" "postgres_main" {
+  name             = "mcart-db-instance"
+  database_version = "POSTGRES_16"
+  region           = var.region
+
+  replication_cluster {
+    failover_dr_replica_name = "projects/${var.project_id}/instances/mcart-db-replica-us-east1"
+  }
+
+  settings {
+    tier              = var.db_instance_tier
+    availability_type = "REGIONAL"
+
+    ip_configuration {
+      ipv4_enabled    = false
+      private_network = google_compute_network.main.id
+    }
+
+    backup_configuration {
+      enabled    = true
+      start_time = "02:00"
+    }
+  }
+
+  depends_on = [google_service_networking_connection.private_vpc_connection]
+}
+
+resource "google_sql_database" "user_db" {
+  name     = "user_db"
+  instance = google_sql_database_instance.postgres_main.name
+}
+
+# CLOUD MEMORYSTORE (Redis) - High-Speed Session & Cache
+resource "google_redis_instance" "session_cache" {
+  name           = "mcart-redis-cache"
+  tier           = "STANDARD_HA"
+  memory_size_gb = 1
+  region         = var.region
+
+  authorized_network = google_compute_network.main.id
+  connect_mode       = "PRIVATE_SERVICE_ACCESS"
+
+  redis_version = "REDIS_7_0"
+  display_name  = "MCart User Session Cache"
+
+  depends_on = [google_service_networking_connection.private_vpc_connection]
+}
+
+# CLOUD PUB/SUB - The Event-Driven Backbone (Saga & Outbox)
+resource "google_pubsub_topic" "user_events" {
+  name = "user-domain-events"
+
+  labels = {
+    domain = "user"
+  }
+}
+
+# CLOUD STORAGE (GCS) - Static Assets & Images
+resource "google_storage_bucket" "product_images" {
+  name          = "${var.project_id}-product-assets"
+  location      = var.region
+  force_destroy = true # Only for demo purposes
+
+  uniform_bucket_level_access = true
+
+  # Performance: Auto-host images as public via CDN
+  website {
+    main_page_suffix = "index.html"
+    not_found_page   = "404.html"
+  }
+}
+
+# MongoDB ATLAS
+resource "google_compute_network_peering" "mongo_peering" {
+  name         = "mcart-mongodb-peering"
+  network      = google_compute_network.main.self_link
+  peer_network = "projects/mongodbatlas-id/global/networks/mcart-atlas-vpc"
+}
+
+# Elastic Search
+resource "google_compute_instance" "elasticsearch_node" {
+  name         = "mcart-search-engine"
+  machine_type = "e2-highmem-4"
+  zone         = "${var.region}-a"
+
+  boot_disk {
+    initialize_params {
+      image = "debian-cloud/debian-11"
+      size  = 50
+      type  = "pd-ssd"
+    }
+  }
+
+  network_interface {
+    network    = google_compute_network.main.id
+    subnetwork = google_compute_subnetwork.private.id
+  }
+
+  labels = {
+    service = "search-discovery"
+  }
+}
+
+#mongodb atlas project
+resource "mongodbatlas_project" "mcart_project" {
+  name   = "MCart-Ecom-Platform"
+  org_id = var.mongodb_atlas_org_id
+}
+
+#mongodb cluster on GCP Infrastructure
+resource "mongodbatlas_cluster" "product_catalog" {
+  project_id   = mongodbatlas_project.mcart_project.id
+  name         = "mcart-product-cluster"
+  cluster_type = "REPLICASET"
+
+  provider_name               = "GCP"
+  provider_instance_size_name = "M10"
+  provider_region_name        = "CENTRAL_US"
+
+  mongo_db_major_version       = "7.0"
+  auto_scaling_compute_enabled = true
+  backing_provider_name        = "GCP"
+}
+
+# Create the Database User for the Product Service
+resource "mongodbatlas_database_user" "product_svc_user" {
+  username           = "mcart_product_svc"
+  password           = var.mongodb_db_password
+  project_id         = mongodbatlas_project.mcart_project.id
+  auth_database_name = "admin"
+
+  roles {
+    role_name     = "readWrite"
+    database_name = "product_db"
+  }
+}
+
+# Network Peering
+resource "mongodbatlas_network_peering" "gcp_peering" {
+  project_id     = mongodbatlas_project.mcart_project.id
+  container_id   = mongodbatlas_cluster.product_catalog.container_id
+  provider_name  = "GCP"
+  network_name   = google_compute_network.main.name
+  gcp_project_id = var.project_id
+}
