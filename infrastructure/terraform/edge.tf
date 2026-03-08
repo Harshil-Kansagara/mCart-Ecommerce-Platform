@@ -39,8 +39,8 @@ resource "google_compute_backend_service" "user_backend" {
   health_checks   = [google_compute_health_check.gke_health_check.id]
 
   backend {
-    group = google_compute_network_endpoint_group.mcart_user_neg.id
-    balancing_mode = "RATE"
+    group                 = google_compute_network_endpoint_group.mcart_user_neg.id
+    balancing_mode        = "RATE"
     max_rate_per_endpoint = 1000
   }
 }

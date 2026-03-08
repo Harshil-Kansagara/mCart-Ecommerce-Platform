@@ -61,6 +61,6 @@ resource "google_compute_network_endpoint_group" "mcart_user_neg" {
   network               = google_compute_network.main.id
   subnetwork            = google_compute_subnetwork.private.id
   default_port          = 8080
-  zone                  = "${var.region}-a" 
+  zone                  = "${var.region}-a"
   network_endpoint_type = "GCE_VM_IP_PORT"
 }
