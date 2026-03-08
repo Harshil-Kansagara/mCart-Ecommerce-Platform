@@ -32,6 +32,7 @@ on:
 
 jobs:
   build:
+    environment: Development
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -46,6 +47,7 @@ jobs:
         run: dotnet restore ${{ inputs.project_path }}
 
   containerize-and-push:
+    environment: Development
     needs: build
     runs-on: ubuntu-latest
     if: github.event_name == 'push'
@@ -87,6 +89,7 @@ jobs:
             ${{ inputs.region }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/mcart-services/${{ inputs.service_name }}:${{ github.sha }}
 
   deploy-to-gke:
+    environment: Development
     needs: containerize-and-push
     if: inputs.deploy_enabled == true && github.event_name == 'push'
     runs-on: ubuntu-latest
