@@ -30,6 +30,7 @@ env:
 
 jobs:
   terraform-plan:
+    environment: Development
     name: "Terraform Plan"
     runs-on: ubuntu-latest
     defaults:
@@ -66,6 +67,7 @@ jobs:
         continue-on-error: false
 
   terraform-apply:
+    environment: Development
     name: "Terraform Apply"
     needs: terraform-plan
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
