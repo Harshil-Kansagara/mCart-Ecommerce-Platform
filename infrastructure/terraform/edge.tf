@@ -28,8 +28,8 @@ resource "google_compute_backend_bucket" "cdn_backend" {
 }
 
 # Backend B: GKE API's (Linked to the GKE Network Endpoint Group - NEG)
-resource "google_compute_backend_service" "api_backend" {
-  name                  = "mcart-api-backend"
+resource "google_compute_backend_service" "user_backend" {
+  name                  = "mcart-user-backend"
   protocol              = "HTTP"
   load_balancing_scheme = "EXTERNAL_MANAGED"
   timeout_sec           = 30
@@ -39,7 +39,9 @@ resource "google_compute_backend_service" "api_backend" {
   health_checks   = [google_compute_health_check.gke_health_check.id]
 
   backend {
-    group = var.gke_neg_id
+    group = google_compute_network_endpoint_group.mcart_user_neg.id
+    balancing_mode = "RATE"
+    max_rate_per_endpoint = 1000
   }
 }
 
@@ -72,9 +74,11 @@ resource "google_compute_url_map" "mcart_url_map" {
     }
 
     path_rule {
-      paths   = ["/api/*"]
-      service = google_compute_backend_service.api_backend.id
+      paths   = ["/api/v1/auth*", "/api/v1/me/*"]
+      service = google_compute_backend_service.user_backend.id
     }
+
+    # Future: Add path_rule for /api/v1/product/* pointing to product_backend
   }
 }
 

@@ -1,0 +1,60 @@
+serviceName: "user-service"
+namespace: "mcart-api"
+imageName: "user-service"
+negName: "mcart-user-neg"
+ 
+replicaCount: 3
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 15
+  targetCPUUtilizationPercentage: 65
+
+keda:
+  enabled: false
+
+ingress:
+  enabled: true
+
+config:
+  team: "Identity-team"
+  extraSettings:
+    Jwt__Issuer: "mcart-identity"
+    Jwt__Audience: "mcart-web-spa"
+    Jwt__AccessTokenExpirationMinutes: 15
+    Jwt__RefreshTokenExpirationDays: 7
+    Redis__DbIndex: 0
+    Redis__Prefix: "usr:"
+    AllowedHosts: "*"
+    Observability__ServiceName: "MCart-User-Service"
+    Observability__OtlpEndpoint: "http://mcart-otel-collector.mcart-infra.svc.cluster.local:4317"
+    Observability__ExportTraces: "true"
+    Observability__ExportMetrics: "true"
+    Observability__ExportLogs: "true"
+    Origin__FrontendLinks: "https://shop.mcart.com"
+    Authentication__Facebook__CallbackUrl: "https://api.mcart.com/api/v1/auth/external-callback"
+    Authentication__Twitter__CallbackUrl: "https://api.mcart.com/api/v1/auth/external-callback"
+
+secrets:
+  enabled: true
+  secretName: "user-service-secrets"
+  mappings:
+    - envVar: "ConnectionStrings__UserConnection"
+      gcpSecretName: "USER_DB_CONNECTION_STRING"
+    - envVar: "Jwt__Secret"
+      gcpSecretName: "JWT_PRIMARY_SECRET"
+    - envVar: "Redis__ConnectionString"
+      gcpSecretName: "REDIS_CONNECTION_STRING"
+    - envVar: "Authentication__Facebook__AppId"
+      gcpSecretName: "FACEBOOK_APP_ID"
+    - envVar: "Authentication__Facebook__AppSecret"
+      gcpSecretName: "FACEBOOK_APP_SECRET"
+    - envVar: "Authentication__Twitter__ClientId"
+      gcpSecretName: "TWITTER_CLIENT_ID"
+    - envVar: "Authentication__Twitter__ClientSecret"
+      gcpSecretName: "TWITTER_CLIENT_SECRET"
+    - envVar: "Authentication__Twitter__BearerToken"
+      gcpSecretName: "TWITTER_BEARER_TOKEN"
+    - envVar: "Authentication__Google__ClientSecret"
+      gcpSecretName: "GOOGLE_CLIENT_SECRET"

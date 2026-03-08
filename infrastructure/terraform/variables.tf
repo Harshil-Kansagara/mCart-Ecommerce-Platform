@@ -70,3 +70,8 @@ variable "gke_neg_id" {
   description = "The ID of the GKE Network Endpoint Group. Usually created by GKE Service/Ingress."
   type        = string
 }
+
+variable "github_repository" {
+  description = "The GitHub repository in 'owner/repo' format. This is used for Workload Identity Federation."
+  type        = string
+}

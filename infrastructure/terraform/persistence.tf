@@ -25,7 +25,7 @@ resource "google_sql_database_instance" "postgres_main" {
 
   settings {
     tier              = var.db_instance_tier
-    availability_type = "REGIONAL"
+    availability_type = "ZONAL"
 
     ip_configuration {
       ipv4_enabled    = false
@@ -33,8 +33,9 @@ resource "google_sql_database_instance" "postgres_main" {
     }
 
     backup_configuration {
-      enabled    = true
-      start_time = "02:00"
+      enabled            = true
+      start_time         = "02:00"
+      binary_log_enabled = true
     }
   }
 
@@ -49,7 +50,7 @@ resource "google_sql_database" "user_db" {
 # CLOUD MEMORYSTORE (Redis) - High-Speed Session & Cache
 resource "google_redis_instance" "session_cache" {
   name           = "mcart-redis-cache"
-  tier           = "STANDARD_HA"
+  tier           = "BASIC"
   memory_size_gb = 1
   region         = var.region
 

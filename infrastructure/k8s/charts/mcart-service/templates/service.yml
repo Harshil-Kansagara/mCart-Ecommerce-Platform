@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: { { include "mcart-sevice.fullname" . } }
+  annotations:
+    {{- if .Values.negName}}
+    cloud.google.com/neg: '{"exposed_ports": {"{{ .Values.service.port }}": {"name":"{{ .Values.negName }}"}}}'
+    {{- else}}
+    cloud.google.com/neg: '{"ingress": true}'
+    {{- end}}
+  labels:
+    {{- include "mcart-service.labels" . | nindent 4 }}
+spec:
+  type: { { .Values.service.type } }
+  ports:
+    - port: { { .Values.service.port } }
+      targetPort: { { .Values.service.targetPort } }
+      protocol: TCP
+  selector: 
+    {{ - include "mcart-service.selectorLabels" . | nindent 4 }}

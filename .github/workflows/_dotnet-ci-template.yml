@@ -12,7 +12,16 @@ on:
       region:
         required: true
         type: string
-        default: 'us-central1'
+        default: "us-central1"
+      cluster_name:
+        required: true
+        type: string
+      namespace:
+        required: true
+        type: string
+      deploy_enabled:
+        required: true
+        type: boolean
     secrets:
       GCP_PROJECT_ID:
         required: true
@@ -27,12 +36,12 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-      
+
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
-      
+          dotnet-version: "10.0.x"
+
       - name: Restore Dependencies
         run: dotnet restore ${{ inputs.project_path }}
 
@@ -42,28 +51,28 @@ jobs:
     if: github.event_name == 'push'
 
     permissions:
-      contents: 'read'
-      id-token: 'write'
+      contents: "read"
+      id-token: "write"
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-      
+
       # 1. AUTHENTICATE TO GCP (OIDC)
       - name: Google Auth
         id: auth
         uses: google-github-actions/auth@v2
         with:
-          token_format: 'access_token'
+          token_format: "access_token"
           workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
           service_account: ${{ secrets.GCP_SA_EMAIL }}
-      
+
       # 2. DOCKER LOGIN
       - name: Login to Artifact Registry
         uses: docker/login-action@v3
         with:
           registry: ${{ inputs.region }}-docker.pkg.dev
-          username: 'oauth2accesstoken'
+          username: "oauth2accesstoken"
           password: ${{ steps.auth.outputs.access_token }}
 
       # 3. BUILD & PUSH
@@ -75,4 +84,36 @@ jobs:
           push: true
           tags: |
             ${{ inputs.region }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/mcart-services/${{ inputs.service_name }}:latest
-            ${{ inputs.region }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/mcart-services/${{ inputs.service_name }}:${{ env.IMAGE_TAG }}
+            ${{ inputs.region }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/mcart-services/${{ inputs.service_name }}:${{ github.sha }}
+
+  deploy-to-gke:
+    needs: containerize-and-push
+    if: inputs.deploy_enabled == true && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: "read"
+      id-token: "write"
+
+    steps:
+      - uses: actions/checkout@v4
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SA_EMAIL }}
+
+      - name: Get GKE Credentials
+        uses: google-github-actions/get-gke-credentials@v2
+        with:
+          cluster_name: ${{ inputs.cluster_name }}
+          location: ${{ inputs.region }}
+
+      - name: Deploy via Helm
+        run: |
+          helm upgrade --install ${{ inputs.service_name }} ./infrastructure/k8s/charts/mcart-service \
+          --namespace ${{ inputs.namespace }} \
+          --create-namespace \
+          -f ./infrastructure/k8s/charts/mcart-service/values-${{ inputs.service_name }}.yaml \
+          --set global.projectId=${{ secrets.GCP_PROJECT_ID }} \
+          --set image.tag=${{ github.sha }}

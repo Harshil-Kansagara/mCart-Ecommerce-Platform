@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: StatefulSet # Use StatefulSet for data persistence
+metadata:
+  name: mcart-grafana
+  namespace: mcart-infra
+spec:
+  template:
+    spec:
+      containers:
+      - name: grafana
+        image: grafana/grafana:latest
+        volumeMounts:
+        - name: grafana-storage
+          mountPath: /var/lib/grafana
+  volumeClaimTemplates:
+  - metadata:
+      name: grafana-storage
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 10Gi
