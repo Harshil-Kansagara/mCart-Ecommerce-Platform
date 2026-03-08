@@ -1,4 +1,4 @@
-resource "kubernetes_namespace_v1" "mcart_namespaces" {
+resource "kubernetes_namespace" "mcart_namespaces" {
   for_each = toset(["mcart-api", "mcart-workers", "mcart-infra"])
   metadata {
     name = each.key
@@ -15,7 +15,7 @@ resource "helm_release" "keda" {
   repository = "https://kedacore.github.io/charts"
   chart      = "keda"
   namespace  = "mcart-infra"
-  depends_on = [kubernetes_namespace_v1.mcart_namespaces]
+  depends_on = [kubernetes_namespace.mcart_namespaces]
 }
 
 resource "helm_release" "nginx_ingress" {
@@ -28,6 +28,8 @@ resource "helm_release" "nginx_ingress" {
     name  = "controller.service.loadBalancerIP"
     value = google_compute_global_address.mcart_public_ip.address
   }
+
+  depends_on = [kubernetes_namespace.mcart_namespaces]
 }
 
 resource "kubernetes_config_map" "otel_collector_conf" {
@@ -38,4 +40,6 @@ resource "kubernetes_config_map" "otel_collector_conf" {
   data = {
     "otel-config.yaml" = file("${path.module}/../k8s/otel-collector-config.yml")
   }
+
+  depends_on = [kubernetes_namespace.mcart_namespaces]
 }

@@ -26,7 +26,6 @@ resource "google_compute_security_policy" "mcart_waf" {
         expression = "evaluatePreconfiguredExpr('sqli-v33-stable')"
       }
     }
-    description = "OWASP SQL Injection prevention"
   }
 
   # Default rule: Allow all other traffic
@@ -63,15 +62,15 @@ resource "google_service_account_iam_member" "wif_binding" {
 }
 
 # The Identity that GitHub Actions will use
-resource "google_service_account" "github_actions" {
-  account_id   = "mcart-github-deployer"
-  display_name = "Service Account for GitHub Actions"
-}
+# resource "google_service_account" "github_actions" {
+#   account_id   = "mcart-github-deployer"
+#   display_name = "Service Account for GitHub Actions"
+# }
 
 # Allow the WIF Pool to act as this Service Account
-resource "google_service_account_iam_member" "github_wif_binding" {
-  service_account_id = google_service_account.github_actions.name
-  role               = "roles/iam.workloadIdentityUser"
-  # Replace with your actual repo path
-  member = "principalSet://iam.googleapis.com/projects/${var.project_id}/locations/global/workloadIdentityPools/mcart-github-pool/attribute.repository/${var.github_repository}"
-}
+# resource "google_service_account_iam_member" "github_wif_binding" {
+#   service_account_id = google_service_account.github_actions.name
+#   role               = "roles/iam.workloadIdentityUser"
+#   # Replace with your actual repo path
+#   member = "principalSet://iam.googleapis.com/projects/${var.project_id}/locations/global/workloadIdentityPools/mcart-github-pool/attribute.repository/${var.github_repository}"
+# }
