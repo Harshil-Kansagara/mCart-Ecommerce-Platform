@@ -73,5 +73,5 @@ resource "google_service_account_iam_member" "github_wif_binding" {
   service_account_id = google_service_account.github_actions.name
   role               = "roles/iam.workloadIdentityUser"
   # Replace with your actual repo path
-  member = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github_pool.name}/attribute.repository/${var.github_repository}"
+  member = "principalSet://iam.googleapis.com/projects/${var.project_id}/locations/global/workloadIdentityPools/mcart-github-pool/attribute.repository/${var.github_repository}"
 }

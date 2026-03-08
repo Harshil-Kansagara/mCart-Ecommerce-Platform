@@ -19,10 +19,6 @@ resource "google_sql_database_instance" "postgres_main" {
   database_version = "POSTGRES_16"
   region           = var.region
 
-  replication_cluster {
-    failover_dr_replica_name = "projects/${var.project_id}/instances/mcart-db-replica-us-east1"
-  }
-
   settings {
     tier              = var.db_instance_tier
     availability_type = "ZONAL"
@@ -33,9 +29,10 @@ resource "google_sql_database_instance" "postgres_main" {
     }
 
     backup_configuration {
-      enabled            = true
-      start_time         = "02:00"
-      binary_log_enabled = true
+      enabled                        = true
+      start_time                     = "02:00"
+      binary_log_enabled             = true
+      point_in_time_recovery_enabled = true
     }
   }
 

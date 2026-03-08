@@ -24,10 +24,10 @@ resource "helm_release" "nginx_ingress" {
   chart      = "ingress-nginx"
   namespace  = "mcart-infra"
 
-  set = [{
+  set {
     name  = "controller.service.loadBalancerIP"
     value = google_compute_global_address.mcart_public_ip.address
-  }]
+  }
 }
 
 resource "kubernetes_config_map" "otel_collector_conf" {
@@ -36,6 +36,6 @@ resource "kubernetes_config_map" "otel_collector_conf" {
     namespace = "mcart-infra"
   }
   data = {
-    "otel-config.yaml" = file("${path.module}/../k8s/otel-collector-config.yaml")
+    "otel-config.yaml" = file("${path.module}/../k8s/otel-collector-config.yml")
   }
 }

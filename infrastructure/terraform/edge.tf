@@ -57,7 +57,7 @@ resource "google_compute_health_check" "gke_health_check" {
 # Global Routing
 resource "google_compute_url_map" "mcart_url_map" {
   name            = "mcart-global-url-map"
-  default_service = google_compute_backend_service.api_backend.id
+  default_service = google_compute_backend_service.user_backend.id # TODO: change it later to a backend bucket or another backend service for non-API traffic
 
   host_rule {
     hosts        = ["*"]
@@ -66,7 +66,7 @@ resource "google_compute_url_map" "mcart_url_map" {
 
   path_matcher {
     name            = "mcart-path-matcher"
-    default_service = google_compute_backend_service.api_backend.id
+    default_service = google_compute_backend_service.user_backend.id
 
     path_rule {
       paths   = ["/assets/*", "/images/*"]
@@ -112,8 +112,8 @@ resource "google_api_gateway_api_config" "mcart_api_cfg" {
 
   openapi_documents {
     document {
-      path     = "openapi-spec.yaml"
-      contents = filebase64("${path.module}/../gateway/openapi-spec.yaml")
+      path     = "openapi-spec.yml"
+      contents = filebase64("${path.module}/../gateway/openapi-spec.yml")
     }
   }
 

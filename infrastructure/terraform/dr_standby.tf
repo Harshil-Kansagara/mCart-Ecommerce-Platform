@@ -5,10 +5,6 @@ resource "google_sql_database_instance" "postgres_replica" {
   region               = var.dr_region
   master_instance_name = google_sql_database_instance.postgres_main.name
 
-  replication_cluster {
-    psa_write_endpoint = true
-  }
-
   settings {
     tier              = var.db_instance_tier
     availability_type = "ZONAL"
