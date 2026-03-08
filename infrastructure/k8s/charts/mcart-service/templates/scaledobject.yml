@@ -1,0 +1,20 @@
+{{- if .Values.keda.enabled }}
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+    name: {{ include "mcart-service.fullname" .}}-keda
+    namespace: {{ .Release.Namespace }}
+spec:
+    scaleTargetRef:
+        name: {{ include "mcart-service.fullname" . }}
+    minReplicaCount: {{ .Values.keda.minReplicaCount }}
+    maxReplicaCount: {{ .Values.keda.maxReplicaCount }}
+    pollingInterval: {{ .Values.keda.pollingInterval }}
+    cooldownPeriod: {{ .Values.keda.cooldownPeriod }}
+
+    triggers:
+    - type: gcp-pubsub
+      metadata:
+        subscriptionName: {{ .Values.keda.subscriptionName }}
+        value: "10"
+{{- end}}

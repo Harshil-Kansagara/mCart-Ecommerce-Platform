@@ -1,0 +1,58 @@
+# Default values
+
+global:
+  registryLocation: "us-central1-docker.pkg.dev"
+  projectId: "mcart-platform"
+  environment: "production"
+
+replicaCount: 2
+
+image:
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+# Resource management
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  
+# Standard Health Checks
+probes:
+  liveness:
+    path: /health/live
+  readiness:
+    path: /health/ready
+
+# Reactive Scaling (CPU Based)
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+# Proactive Scaling (KEDA - Default Disabled)
+keda:
+  enabled: false
+  minReplicaCount: 0
+  maxReplicaCount: 20
+  pollingInterval: 30
+  cooldownPeriod: 300
+  triggers: []
+
+# Standardized ConfigMap Structure
+config:
+  environment: "Production"
+  logLevel: "Information"
+  otelEndpoint: "http://mcart-otel-collector.mcart-infra:4317"
+  team: "Fashion-Core"
+  extraSettings: {}

@@ -1,0 +1,31 @@
+name: User Service CI/CD
+
+on:
+  push:
+    branches:
+      - "master"
+    paths:
+      - "src/api/user/**"
+      - ".github/workflows/user-service-ci.yml"
+      - ".github/workflows/_dotnet-ci-template.yml"
+
+  pull_request:
+    branches:
+      - "master"
+    paths:
+      - "src/api/user/**"
+
+jobs:
+  call-template:
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/_dotnet-ci-template.yml
+    with:
+      service_name: "user-service"
+      project_path: "src/api/user/MCart.Services.User.API/MCart.Services.User.Web.API.csproj"
+      region: "us-central1"
+      cluster_name: "mcart-cluster"
+      namespace: "mcart-api"
+      deploy_enabled: true
+    secrets: inherit

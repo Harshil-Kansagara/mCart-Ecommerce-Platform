@@ -48,3 +48,57 @@ services:
       - GF_SECURITY_ADMIN_PASSWORD=admin
     depends_on:
       - prometheus
+
+  # 5. DATABASES
+  postgres-user-db:
+    image: postgres:16-alpine
+    container_name: mcart-postgres-user
+    environment:
+      - POSTGRES_DB=mcart_user
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "5432:5432"
+    volumes:
+      - mcart_user_data:/var/lib/postgresql/data
+
+  # 6. Redis
+  redis-cache:
+    image: redis:7-alpine
+    container_name: mcart-redis
+    ports:
+      - "6379:6379"
+
+  # User Service
+  user-service:
+    build:
+      context: .
+      dockerfile: src/api/user/MCart.Services.User.API/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__MCartUserConnection=Host=postgres-user-db;Database=mcart_user;Username=postgres;Password=password
+      - Redis__ConnectionString=redis-cache:6379,abortConnect=false,connectTimeout=5000
+      - Observability__OtlpEndpoint=http://otel-collector:4317
+      - Jwt__Secret=KahkjSFrB1cKp4TdtJseHzeympdZlFV2
+    ports:
+      - "44399: 8080"
+    depends_on:
+      - postgres-user-db
+      - otel-collector
+      - redis-cache
+
+  # Storefront UI
+  storefront-ui:
+    build:
+      context: .
+      dockerfile: src/web/storefront/Dockerfile
+    ports:
+      - "4200:80"
+    environment:
+      - API_URL=http://localhost:44399/api/v1 # Points to the User Service
+    depends_on:
+      - user-service
+
+# Standard: Use named volumes so data persists if you stop the containers
+volumes:
+  mcart_user_data:

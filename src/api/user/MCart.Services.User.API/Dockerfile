@@ -1,30 +1,35 @@
-# See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
-
-# This stage is used when running from VS in fast mode (Default for Debug configuration)
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
 EXPOSE 8081
 
-
-# This stage is used to build the service project
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["MCart.Services.User.API/MCart.Services.User.API.csproj", "MCart.Services.User.API/"]
-RUN dotnet restore "./MCart.Services.User.API/MCart.Services.User.API.csproj"
+
+COPY ["src/api/user/MCart.Services.User.API/MCart.Services.User.Web.API.csproj", "src/api/user/MCart.Services.User.API/"]
+COPY ["src/api/user/MCart.Services.User.Data/MCart.Services.User.Data.csproj", "src/api/user/MCart.Services.User.Data/"]
+COPY ["src/api/user/MCart.Services.User.DTOs/MCart.Services.User.DTOs.csproj", "src/api/user/MCart.Services.User.DTOs/"]
+COPY ["src/api/user/MCart.Services.User.Services/MCart.Services.User.Services.csproj", "src/api/user/MCart.Services.User.Services/"]
+COPY ["src/api/user/MCart.Services.User.Shared/MCart.Services.User.Shared.csproj", "src/api/user/MCart.Services.User.Shared/"]
+COPY ["src/api/user/MCart.Services.User.Utils/MCart.Services.User.Utils.csproj", "src/api/user/MCart.Services.User.Utils/"]
+
+RUN dotnet restore "./src/api/user/MCart.Services.User.API/MCart.Services.User.Web.API.csproj"
+
+
 COPY . .
-WORKDIR "/src/MCart.Services.User.API"
-RUN dotnet build "./MCart.Services.User.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/src/api/user/MCart.Services.User.API"
+
+RUN dotnet build "./MCart.Services.User.Web.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 # This stage is used to publish the service project to be copied to the final stage
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./MCart.Services.User.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./MCart.Services.User.Web.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 # This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "MCart.Services.User.API.dll"]
+ENTRYPOINT ["dotnet", "MCart.Services.User.Web.API.dll"]
