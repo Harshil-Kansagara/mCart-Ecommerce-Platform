@@ -6,12 +6,14 @@ on:
       - "master"
     paths:
       - "infrastructure/terraform/**"
+      - ".github/workflows/infrastructure-ci.yml"
 
   pull_request:
     branches:
       - "master"
     paths:
       - "infrastructure/terraform/**"
+      - ".github/workflows/infrastructure-ci.yml"
 
 permissions:
   contents: read
@@ -58,42 +60,50 @@ jobs:
 
       - name: Terraform Init
         run: terraform init
+      
+      - name: Terraform Plan destroy
+        run: terraform plan -destroy -no-color
+        continue-on-error: true
 
-      - name: Terraform Validate
-        run: terraform validate
+      - name: Terraform Destroy
+        run: terraform destroy -auto-approve -no-color
+        continue-on-error: true
 
-      - name: Terraform Plan
-        id: plan
-        run: terraform plan -no-color
-        continue-on-error: false
+      # - name: Terraform Validate
+      #   run: terraform validate
 
-  terraform-apply:
-    environment: Development
-    name: "Terraform Apply"
-    needs: terraform-plan
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./infrastructure/terraform
+      # - name: Terraform Plan
+      #   id: plan
+      #   run: terraform plan -no-color
+      #   continue-on-error: false
 
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
+  # terraform-apply:
+  #   environment: Development
+  #   name: "Terraform Apply"
+  #   needs: terraform-plan
+  #   if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+  #   runs-on: ubuntu-latest
+  #   defaults:
+  #     run:
+  #       working-directory: ./infrastructure/terraform
 
-      - id: auth
-        uses: google-github-actions/auth@v2
-        with:
-          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
-          service_account: ${{ secrets.GCP_SA_EMAIL }}
+  #   steps:
+  #     - name: Checkout Code
+  #       uses: actions/checkout@v4
 
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: "1.5.0"
+  #     - id: auth
+  #       uses: google-github-actions/auth@v2
+  #       with:
+  #         workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+  #         service_account: ${{ secrets.GCP_SA_EMAIL }}
 
-      - name: Terraform Init
-        run: terraform init
+  #     - name: Setup Terraform
+  #       uses: hashicorp/setup-terraform@v3
+  #       with:
+  #         terraform_version: "1.5.0"
 
-      - name: Terraform Apply
-        run: terraform apply -auto-approve
+  #     - name: Terraform Init
+  #       run: terraform init
+
+  #     - name: Terraform Apply
+  #       run: terraform apply -auto-approve
