@@ -58,8 +58,11 @@ jobs:
         run: terraform fmt -check
 
       - name: Terraform Init
-        run: terraform init
-      
+        run: | 
+          terraform init
+          terraform workspace show
+          terraform state list
+          
       - name: Terraform Plan destroy
         run: terraform plan -destroy -no-color
         continue-on-error: true
