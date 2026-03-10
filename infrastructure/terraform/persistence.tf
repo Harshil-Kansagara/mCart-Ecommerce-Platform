@@ -84,13 +84,6 @@ resource "google_storage_bucket" "product_images" {
   }
 }
 
-# MongoDB ATLAS
-resource "google_compute_network_peering" "mongo_peering" {
-  name         = "mcart-mongodb-peering"
-  network      = google_compute_network.main.self_link
-  peer_network = "projects/mongodbatlas-id/global/networks/mcart-atlas-vpc"
-}
-
 # Elastic Search
 resource "google_compute_instance" "elasticsearch_node" {
   name         = "mcart-search-engine"
@@ -149,6 +142,13 @@ resource "mongodbatlas_database_user" "product_svc_user" {
   }
 }
 
+resource "mongodbatlas_network_container" "atlas_container" {
+  project_id       = mongodbatlas_project.mcart_project.id
+  atlas_cidr_block = "192.168.248.0/21"
+  provider_name    = "GCP"
+  region_name      = var.region
+}
+
 # Network Peering
 resource "mongodbatlas_network_peering" "gcp_peering" {
   project_id     = mongodbatlas_project.mcart_project.id
@@ -156,4 +156,10 @@ resource "mongodbatlas_network_peering" "gcp_peering" {
   provider_name  = "GCP"
   network_name   = google_compute_network.main.name
   gcp_project_id = var.project_id
+}
+
+resource "google_compute_network_peering" "mongo_peering" {
+  name         = "mcart-mongodb-peering"
+  network      = google_compute_network.main.self_link
+  peer_network = mongodbatlas_network_container.atlas_container.network_name
 }

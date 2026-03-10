@@ -6,6 +6,8 @@ paths:
   /health:
     get:
       summary: Health Check
+      x-google-backend:
+        address: https://api.mcart.com
       responses:
         '200':
           description: OK
