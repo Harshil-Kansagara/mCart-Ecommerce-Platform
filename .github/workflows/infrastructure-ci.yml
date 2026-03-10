@@ -68,8 +68,7 @@ jobs:
         continue-on-error: true
 
       - name: Terraform Destroy
-        run: terraform destroy -auto-approve -no-color
-        continue-on-error: true
+        run: terraform destroy -auto-approve -no-color -refresh=false
 
       # - name: Terraform Validate
       #   run: terraform validate
