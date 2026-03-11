@@ -20,7 +20,7 @@ resource "google_compute_security_policy" "mcart_waf" {
   # Rule: Block common SQL Injection attempts
   rule {
     action   = "deny(403)"
-    priority = "1000"
+    priority = 1000
     match {
       expr {
         expression = "evaluatePreconfiguredExpr('sqli-v33-stable')"
@@ -31,8 +31,9 @@ resource "google_compute_security_policy" "mcart_waf" {
   # Default rule: Allow all other traffic
   rule {
     action   = "allow"
-    priority = "2147483647"
+    priority = 2147483647
     match {
+      versioned_expr = "SRC_IPS_V1"
       config {
         src_ip_ranges = ["*"]
       }

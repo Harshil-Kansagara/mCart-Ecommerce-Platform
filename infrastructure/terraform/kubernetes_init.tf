@@ -19,15 +19,19 @@ resource "helm_release" "keda" {
 }
 
 resource "helm_release" "nginx_ingress" {
-  name       = "ingress-nginx"
-  repository = "https://kubernetes.github.io/ingress-nginx"
-  chart      = "ingress-nginx"
-  namespace  = "mcart-infra"
+  name             = "ingress-nginx"
+  repository       = "https://kubernetes.github.io/ingress-nginx"
+  chart            = "ingress-nginx"
+  namespace        = "mcart-infra"
+  create_namespace = true
 
   set {
     name  = "controller.service.loadBalancerIP"
     value = google_compute_global_address.mcart_public_ip.address
   }
+
+  timeout = 900 # Increase timeout for large clusters
+  wait    = false
 
   depends_on = [kubernetes_namespace.mcart_namespaces]
 }

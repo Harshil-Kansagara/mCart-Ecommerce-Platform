@@ -31,7 +31,6 @@ resource "google_sql_database_instance" "postgres_main" {
     backup_configuration {
       enabled                        = true
       start_time                     = "02:00"
-      binary_log_enabled             = true
       point_in_time_recovery_enabled = true
     }
   }
@@ -146,7 +145,7 @@ resource "mongodbatlas_network_container" "atlas_container" {
   project_id       = mongodbatlas_project.mcart_project.id
   atlas_cidr_block = "192.168.248.0/21"
   provider_name    = "GCP"
-  region_name      = var.region
+  region_name      = "CENTRAL_US"
 }
 
 # Network Peering
@@ -161,5 +160,10 @@ resource "mongodbatlas_network_peering" "gcp_peering" {
 resource "google_compute_network_peering" "mongo_peering" {
   name         = "mcart-mongodb-peering"
   network      = google_compute_network.main.self_link
-  peer_network = mongodbatlas_network_container.atlas_container.network_name
+  peer_network = "projects/${mongodbatlas_network_peering.gcp_peering.atlas_gcp_project_id}/global/networks/${mongodbatlas_network_peering.gcp_peering.atlas_vpc_name}"
+  # peer_network = "projects/p-rrtdke5edsvmjjpzbeuhbiwy/global/networks/nt-69b148749e20e00ef9e18741-kljk6xi5"
+
+  depends_on = [
+    mongodbatlas_network_container.atlas_container
+  ]
 }

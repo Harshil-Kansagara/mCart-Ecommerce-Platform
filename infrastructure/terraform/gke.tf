@@ -1,4 +1,5 @@
 resource "google_container_cluster" "primary" {
+  provider = google-beta
   name     = var.gke_cluster_name
   location = var.region
   node_locations = [
@@ -23,6 +24,10 @@ resource "google_container_cluster" "primary" {
 
   logging_config {
     enable_components = ["SYSTEM_COMPONENTS", "WORKLOADS"]
+  }
+
+  secret_manager_config {
+    enabled = true
   }
 }
 
