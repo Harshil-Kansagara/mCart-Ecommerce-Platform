@@ -29,6 +29,7 @@ env:
   TF_VAR_mongodb_atlas_private_key: ${{ secrets.MONGODB_ATLAS_PRIVATE_KEY }}
   TF_VAR_mongodb_atlas_org_id: ${{ secrets.MONGODB_ATLAS_ORG_ID }}
   TF_VAR_mongodb_db_password: ${{ secrets.MONGODB_DB_PASSWORD }}
+  TF_PLUGIN_CACHE_DIR: ${{ github.workspace }}/.terraform.d/plugin-cache
 
 jobs:
   terraform-plan:
@@ -42,6 +43,17 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+
+      - name: Create Plugin Cache Dir
+        run: mkdir -p ${{ env.TF_PLUGIN_CACHE_DIR }}
+
+      - name: Cache Terraform Providers
+        uses: actions/cache@v3
+        with: 
+          path: ${{ env.TF_PLUGIN_CACHE_DIR }}
+          key: ${{ runner.os }}-terraform-${{ hashFiles('**/.terraform.lock.hcl') }}
+          restore-keys: |
+              ${{ runner.os }}-terraform-
 
       - id: auth
         uses: google-github-actions/auth@v2
@@ -59,13 +71,18 @@ jobs:
 
       - name: Terraform Init
         run: terraform init
+      
+      - name: Check Terraform State for Container
+        run: |
+          echo "Checking if container is in state..."
+          terraform state list | grep mongodbatlas_network_container || echo "No container found in state."
 
       - name: Terraform Validate
         run: terraform validate
 
       - name: Terraform Plan
         id: plan
-        run: terraform plan -no-color
+        run: terraform plan -no-color -out=tfplan
         continue-on-error: false
 
   terraform-apply:
