@@ -5,6 +5,6 @@ resource "google_artifact_registry_repository" "mcart_services" {
   format        = "DOCKER"
 
   docker_config {
-    immutable_tags = true
+    immutable_tags = false
   }
 }
