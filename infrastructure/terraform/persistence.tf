@@ -11,13 +11,16 @@ resource "google_service_networking_connection" "private_vpc_connection" {
   network                 = google_compute_network.main.id
   service                 = "servicenetworking.googleapis.com"
   reserved_peering_ranges = [google_compute_global_address.private_ip_address.name]
+
+  # deletion_policy = "ABANDON"
 }
 
 # CLOUD SQL (PostgreSQL 16) - The Transactional System of Record
 resource "google_sql_database_instance" "postgres_main" {
-  name             = "mcart-db-instance"
-  database_version = "POSTGRES_16"
-  region           = var.region
+  name                = "mcart-db-instance"
+  database_version    = "POSTGRES_16"
+  region              = var.region
+  deletion_protection = false
 
   settings {
     tier              = var.db_instance_tier
@@ -145,7 +148,7 @@ resource "mongodbatlas_network_container" "atlas_container" {
   project_id       = mongodbatlas_project.mcart_project.id
   atlas_cidr_block = "192.168.248.0/21"
   provider_name    = "GCP"
-  region_name      = "CENTRAL_US"
+  regions          = ["CENTRAL_US"]
 }
 
 # Network Peering

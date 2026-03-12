@@ -4,6 +4,7 @@ resource "google_sql_database_instance" "postgres_replica" {
   database_version     = "POSTGRES_16"
   region               = var.dr_region
   master_instance_name = google_sql_database_instance.postgres_main.name
+  deletion_protection  = false
 
   settings {
     tier              = var.db_instance_tier
