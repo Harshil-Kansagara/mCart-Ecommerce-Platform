@@ -1,13 +1,13 @@
 name: Storefront UI CI/CD
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - 'master'
     paths:
       - 'src/web/storefront/**'
       - '.github/workflows/storefront-ui-ci.yml'
-  
   pull_request:
     branches:
       - 'master'

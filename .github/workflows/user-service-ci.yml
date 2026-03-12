@@ -1,6 +1,7 @@
 name: User Service CI/CD
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - "master"
@@ -8,7 +9,6 @@ on:
       - "src/api/user/**"
       - ".github/workflows/user-service-ci.yml"
       - ".github/workflows/_dotnet-ci-template.yml"
-
   pull_request:
     branches:
       - "master"
