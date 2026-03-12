@@ -50,7 +50,7 @@ jobs:
     environment: Development
     needs: build
     runs-on: ubuntu-latest
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
 
     permissions:
       contents: "read"
@@ -91,7 +91,8 @@ jobs:
   deploy-to-gke:
     environment: Development
     needs: containerize-and-push
-    if: inputs.deploy_enabled == true && github.event_name == 'push'
+    if: inputs.deploy_enabled == true 
+        && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
 
     permissions:
