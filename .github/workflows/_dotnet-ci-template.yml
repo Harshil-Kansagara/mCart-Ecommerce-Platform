@@ -117,6 +117,6 @@ jobs:
           helm upgrade --install ${{ inputs.service_name }} ./infrastructure/k8s/charts/mcart-service \
           --namespace ${{ inputs.namespace }} \
           --create-namespace \
-          -f ./infrastructure/k8s/charts/mcart-service/values-${{ inputs.service_name }}.yaml \
+          -f ./infrastructure/k8s/charts/mcart-service/values-${{ inputs.service_name }}.yml \
           --set global.projectId=${{ secrets.GCP_PROJECT_ID }} \
           --set image.tag=${{ github.sha }}
