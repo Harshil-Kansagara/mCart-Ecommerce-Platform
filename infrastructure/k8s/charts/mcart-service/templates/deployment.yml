@@ -20,7 +20,7 @@ spec:
           image: "{{ .Values.global.registryLocation }}/{{ .Values.global.projectId }}/mcart-services/{{ .Values.imageName }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
-            - containerPort: {{ .Values.service.internalPort | int }}
+            - containerPort: {{ .Values.service.targetPort | int }}
 
           envFrom:
             - configMapRef:

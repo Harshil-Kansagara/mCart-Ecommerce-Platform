@@ -1,8 +1,8 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: { { include "mcart-service.fullname" . } }
-  labels: { { - include "mcart-service.labels" . | nindent 4 } }
+  name: {{ include "mcart-service.fullname" . }}
+  labels: {{- include "mcart-service.labels" . | nindent 4 }}
   annotations:
     kubernetes.io/ingress.class: "gce"
     kubernetes.io/ingress.global-static-ip-name: "mcart-global-ip"
@@ -16,6 +16,6 @@ spec:
             pathType: ImplementationSpecific
             backend:
               service:
-                name: { { include "mcart-service.fullname" . } }
+                name: {{ include "mcart-service.fullname" . }}
                 port:
-                  number: { { .Values.service.port } }
+                  number: {{ .Values.service.port }}

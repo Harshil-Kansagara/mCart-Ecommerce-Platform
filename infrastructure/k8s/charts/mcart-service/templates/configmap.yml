@@ -5,5 +5,5 @@ metadata:
 data:
   ASPNETCORE_ENVIRONMENT: {{ .Values.global.environment | quote }}
   {{- range $key, $val := .Values.config.extraSettings }}
-    {{ $key }}: {{ $val | quote }}
-  {{ end -}}
+  {{ $key }}: {{ $val | quote }}
+  {{- end }}
