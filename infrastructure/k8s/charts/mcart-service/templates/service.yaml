@@ -2,6 +2,8 @@ apiVersion: v1
 kind: Service
 metadata:
   name: {{ include "mcart-service.fullname" . }}
+  labels:
+    {{- include "mcart-service.labels" . | nindent 4 }}
   annotations:
     {{- if .Values.negName }}
     cloud.google.com/neg: {{ printf "{\"exposed_ports\": {\"%v\": {\"name\": \"%s\"}}}" .Values.service.port .Values.negName | quote }}
