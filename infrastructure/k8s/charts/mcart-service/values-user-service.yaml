@@ -2,7 +2,12 @@ serviceName: "user-service"
 namespace: "mcart-api"
 imageName: "user-service"
 negName: "mcart-user-neg"
- 
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
 replicaCount: 3
 
 autoscaling:

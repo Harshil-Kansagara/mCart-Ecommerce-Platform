@@ -4,7 +4,7 @@ metadata:
   name: {{ include "mcart-service.fullname" . }}
   annotations:
     {{- if .Values.negName }}
-    cloud.google.com/neg: '{"exposed_ports": {"{{ .Values.service.port }}": {"name":"{{ .Values.negName }}"}}}'
+    cloud.google.com/neg: {{ printf "{\"exposed_ports\": {\"%v\": {\"name\": \"%s\"}}}" .Values.service.port .Values.negName | quote }}
     {{- else }}
     cloud.google.com/neg: '{"ingress": true}'
     {{- end }}

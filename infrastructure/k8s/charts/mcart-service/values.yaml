@@ -2,7 +2,7 @@
 
 global:
   registryLocation: "us-central1-docker.pkg.dev"
-  projectId: "mcart-platform"
+  projectId: "mcart-ecom-platform"
   environment: "production"
 
 replicaCount: 2
