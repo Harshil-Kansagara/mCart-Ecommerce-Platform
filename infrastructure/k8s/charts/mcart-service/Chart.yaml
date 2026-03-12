@@ -1,0 +1,10 @@
+apiVersion: v2
+name: mcart-service
+description: Standardized Kubernetes blueprint for MCart .NET 10 & Node.js microservices.
+type: application
+
+# 1. Chart Version: Increments when you change INFRA logic (e.g., adding KEDA)
+version: 1.0.0
+
+# 2. App Version: A general placeholder for the whole platform version
+appVersion: "1.0.0"
