@@ -71,11 +71,6 @@ jobs:
 
       - name: Terraform Init
         run: terraform init
-      
-      - name: Check Terraform State for Container
-        run: |
-          echo "Checking if container is in state..."
-          terraform state list | grep mongodbatlas_network_container || echo "No container found in state."
 
       - name: Terraform Validate
         run: terraform validate
