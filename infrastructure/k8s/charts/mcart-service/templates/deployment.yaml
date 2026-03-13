@@ -14,7 +14,7 @@ spec:
       labels:
         {{- include "mcart-service.selectorLabels" . | nindent 8 }}
     spec:
-      serviceAccountName: default
+      serviceAccountName: {{ .Values.serviceAccount.name  | default "default" }}
       containers:
         - name: {{ .Values.serviceName }}
           image: "{{ .Values.global.registryLocation }}/{{ .Values.global.projectId }}/mcart-services/{{ .Values.imageName }}:{{ .Values.image.tag }}"

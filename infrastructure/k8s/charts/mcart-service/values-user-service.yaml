@@ -3,6 +3,12 @@ namespace: "mcart-api"
 imageName: "user-service"
 negName: "mcart-user-neg"
 
+serviceAccount:
+  create: false
+  name: "default"
+  annotations: 
+    iam.gke.io/gcp-service-account: $"mcart-secrets-reader@mcart-ecom-platform.iam.gserviceaccount.com"
+
 service:
   type: ClusterIP
   port: 80
