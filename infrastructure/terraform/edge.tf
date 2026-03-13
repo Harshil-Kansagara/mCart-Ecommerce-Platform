@@ -129,11 +129,11 @@ resource "google_api_gateway_gateway" "mcart_gw" {
   region     = var.region
 }
 
-resource "google_compute_region_network_endpoint_group" "fe_serverless_neg" {
-  name                  = "mcart-fe-serverless-neg"
-  network_endpoint_type = "SERVERLESS"
-  region                = var.region
-  cloud_run {
-    service = google_cloud_run_service.frontend_service.name
-  }
-}
+# resource "google_compute_region_network_endpoint_group" "fe_serverless_neg" {
+#   name                  = "mcart-fe-serverless-neg"
+#   network_endpoint_type = "SERVERLESS"
+#   region                = var.region
+#   cloud_run {
+#     service = google_cloud_run_service.frontend_service.name
+#   }
+# }
