@@ -41,7 +41,10 @@ resource "google_container_node_pool" "api_pool" {
     machine_type    = "e2-standard-2"
     preemptible     = false
     service_account = var.gke_sa_email
-    oauth_scopes    = ["https://www.googleapis.com/auth/cloud-platform"]
+    workload_metadata_config {
+      mode = "GKE_METADATA"
+    }
+    oauth_scopes = ["https://www.googleapis.com/auth/cloud-platform"]
   }
 }
 
@@ -58,7 +61,10 @@ resource "google_container_node_pool" "worker_pool" {
     machine_type    = "e2-standard-2"
     spot            = true # High cost savings
     service_account = var.gke_sa_email
-    oauth_scopes    = ["https://www.googleapis.com/auth/cloud-platform"]
+    workload_metadata_config {
+      mode = "GKE_METADATA"
+    }
+    oauth_scopes = ["https://www.googleapis.com/auth/cloud-platform"]
   }
 }
 
