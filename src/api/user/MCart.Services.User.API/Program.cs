@@ -163,7 +163,6 @@ app.UseCors(builder =>
 });
 
 app.UseExceptionHandler();
-app.UseHttpsRedirection();
 
 app.UseAuthentication();
 app.UseAuthorization();
