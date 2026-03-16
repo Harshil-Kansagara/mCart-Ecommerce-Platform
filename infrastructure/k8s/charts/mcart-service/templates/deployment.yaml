@@ -15,6 +15,30 @@ spec:
         {{- include "mcart-service.selectorLabels" . | nindent 8 }}
     spec:
       serviceAccountName: {{ .Values.serviceAccount.name  | default "default" }}
+
+      {{- if .Values.secrets.enabled }}
+      initContainers:
+        - name: init-secrets
+          image: gcr.io/google.com/cloudsdktool/cloud-sdk:latest
+          command:
+            - sh
+            - -c
+            - |
+              echo "Waiting for secrets to be populated by CSI driver..."
+              {{- range .Values.secrets.mappings }}
+              until [ -s /mnt/secrets/{{ .gcpSecretName }} ]; do
+                echo "Waiting for {{ .gcpSecretName }}..."
+                sleep 2
+              done
+              echo "{{ .gcpSecretName }} is ready"
+              {{- end }}
+              echo "All secrets are populated, starting app..."
+          volumeMounts:
+            - name: secrets-store-inline
+              mountPath: "/mnt/secrets"
+              readOnly: true
+      {{- end }}
+
       containers:
         - name: {{ .Values.serviceName }}
           image: "{{ .Values.global.registryLocation }}/{{ .Values.global.projectId }}/mcart-services/{{ .Values.imageName }}:{{ .Values.image.tag }}"
