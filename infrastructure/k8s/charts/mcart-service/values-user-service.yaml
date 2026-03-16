@@ -14,11 +14,11 @@ service:
   port: 80
   targetPort: 8080
 
-replicaCount: 3
+replicaCount: 1
 
 autoscaling:
   enabled: true
-  minReplicas: 3
+  minReplicas: 1
   maxReplicas: 15
   targetCPUUtilizationPercentage: 65
 
