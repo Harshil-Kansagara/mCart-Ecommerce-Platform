@@ -1,6 +1,8 @@
 name: Infrastructure CI/CD (Terraform)
-
 on:
+
+  workflow_dispatch:
+    
   push:
     branches:
       - "master"
