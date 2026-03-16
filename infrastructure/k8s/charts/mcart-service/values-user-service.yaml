@@ -51,7 +51,7 @@ secrets:
   enabled: true
   secretName: "user-service-secrets"
   mappings:
-    - envVar: "ConnectionStrings__UserConnection"
+    - envVar: "ConnectionStrings__MCartUserConnection"
       gcpSecretName: "USER_DB_CONNECTION_STRING"
     - envVar: "Jwt__Secret"
       gcpSecretName: "JWT_PRIMARY_SECRET"

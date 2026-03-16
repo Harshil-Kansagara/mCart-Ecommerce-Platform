@@ -56,3 +56,8 @@ config:
   otelEndpoint: "http://mcart-otel-collector.mcart-infra:4317"
   team: "Fashion-Core"
   extraSettings: {}
+
+secrets:
+  enabled: false
+  secretName: ""
+  mappings: []
