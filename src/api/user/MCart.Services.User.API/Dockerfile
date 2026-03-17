@@ -31,6 +31,10 @@ RUN dotnet publish "./MCart.Services.User.Web.API.csproj" -c $BUILD_CONFIGURATIO
 # This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
 FROM base AS final
 WORKDIR /app
-# RUN apt-get update && apt-get install -y libgssapi-krb5-2 && rm -rf /var/lib/apt/lists/*
+USER root
+RUN apt-get update && \
+	apt-get install -y libgssapi-krb5-2 && \
+	rm -rf /var/lib/apt/lists/*
+USER $APP_UID
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "MCart.Services.User.Web.API.dll"]
