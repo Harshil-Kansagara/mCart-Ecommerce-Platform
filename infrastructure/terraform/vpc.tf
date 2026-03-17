@@ -43,5 +43,5 @@ resource "google_compute_firewall" "allow_health_checks" {
     ports    = ["8080"]
   }
 
-  target_tags = ["gke-mcart-cluster"]
+  target_tags = ["mcart-gke-node"]
 }

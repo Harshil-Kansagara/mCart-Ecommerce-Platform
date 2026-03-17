@@ -82,6 +82,21 @@ resource "google_compute_url_map" "mcart_url_map" {
   }
 }
 
+resource "google_compute_target_http_proxy" "http_proxy" {
+  name    = "mcart-http-proxy"
+  project = var.project_id
+  url_map = google_compute_url_map.mcart_url_map.id
+}
+
+resource "google_compute_global_forwarding_rule" "http_forwarding_rule" {
+  name                  = "mcart-http-forwarding-rule"
+  project               = var.project_id
+  ip_address            = google_compute_global_address.mcart_public_ip.address
+  target                = google_compute_target_http_proxy.http_proxy.id
+  port_range            = "80"
+  load_balancing_scheme = "EXTERNAL_MANAGED"
+}
+
 # HTTPS Proxy & Forwarding Rule
 resource "google_compute_target_https_proxy" "https_proxy" {
   name             = "mcart-https-proxy"

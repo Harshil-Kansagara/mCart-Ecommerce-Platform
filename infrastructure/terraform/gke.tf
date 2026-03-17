@@ -45,6 +45,7 @@ resource "google_container_node_pool" "api_pool" {
     workload_metadata_config {
       mode = "GKE_METADATA"
     }
+    tags         = ["mcart-gke-node"]
     oauth_scopes = ["https://www.googleapis.com/auth/cloud-platform"]
   }
 }
