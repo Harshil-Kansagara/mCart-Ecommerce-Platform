@@ -1,7 +1,7 @@
 serviceName: "user-service"
 namespace: "mcart-api"
 imageName: "user-service"
-negName: ""
+negName: "mcart-user-neg"
 
 serviceAccount:
   create: true
@@ -31,6 +31,7 @@ ingress:
 config:
   team: "Identity-team"
   extraSettings:
+    ASPNETCORE_ENVIRONMENT: "Development"
     Jwt__Issuer: "mcart-identity"
     Jwt__Audience: "mcart-web-spa"
     Jwt__AccessTokenExpirationMinutes: 15

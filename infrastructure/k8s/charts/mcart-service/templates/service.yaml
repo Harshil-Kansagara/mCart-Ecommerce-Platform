@@ -5,9 +5,11 @@ metadata:
   labels:
     {{- include "mcart-service.labels" . | nindent 4 }}
   annotations:
-      cloud.google.com/neg: '{"ingress": true}'
-  labels:
-    {{- include "mcart-service.labels" . | nindent 4 }}
+    {{- if .Values.negName }}
+    cloud.google.com/neg: {{ printf "{\"exposed_ports\": {\"%v\": {\"name\": \"%s\"}}}" .Values.service.port .Values.negName | quote }}
+    {{- else }}
+    cloud.google.com/neg: '{"ingress": true}'
+    {{- end }}
 spec:
   type: {{ .Values.service.type }}
   ports:

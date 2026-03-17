@@ -33,8 +33,9 @@ resource "google_container_cluster" "primary" {
 }
 
 resource "google_container_node_pool" "api_pool" {
-  name    = "api-node-pool"
-  cluster = google_container_cluster.primary.id
+  name           = "api-node-pool"
+  cluster        = google_container_cluster.primary.id
+  node_locations = ["${var.region}-a"]
 
   node_count = 1
   node_config {
