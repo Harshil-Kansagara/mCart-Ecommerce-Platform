@@ -74,7 +74,7 @@ resource "google_compute_url_map" "mcart_url_map" {
     }
 
     path_rule {
-      paths   = ["/api/v1/auth*", "/api/v1/me/*"]
+      paths   = ["/api/v1/auth/*", "/api/v1/me/*", "/health/*", "/swagger/*", "/api/v1/users/*"]
       service = google_compute_backend_service.user_backend.id
     }
 
