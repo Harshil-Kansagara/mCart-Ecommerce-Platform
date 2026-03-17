@@ -16,6 +16,6 @@ spec:
             pathType: ImplementationSpecific
             backend:
               service:
-                name: { { include "mcart-service.fullname" . } }
+                name: {{ include "mcart-service.fullname" . }}
                 port:
-                  number: { { .Values.service.port } }
+                  number: {{ .Values.service.port }}
