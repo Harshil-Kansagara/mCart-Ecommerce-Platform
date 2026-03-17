@@ -76,4 +76,5 @@ resource "google_compute_network_endpoint_group" "mcart_user_neg" {
   default_port          = 8080
   zone                  = "${var.region}-a"
   network_endpoint_type = "GCE_VM_IP_PORT"
+  description           = "NEG for mcart-api/user-service port 80"
 }

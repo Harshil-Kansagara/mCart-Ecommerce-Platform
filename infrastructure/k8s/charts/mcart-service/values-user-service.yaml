@@ -10,7 +10,7 @@ serviceAccount:
     iam.gke.io/gcp-service-account: "mcart-secrets-reader@mcart-ecom-platform.iam.gserviceaccount.com"
 
 service:
-  type: NodePort
+  type: ClusterIP
   port: 80
   targetPort: 8080
 
