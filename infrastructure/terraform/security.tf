@@ -17,15 +17,26 @@ resource "google_compute_security_policy" "mcart_waf" {
   name        = "mcart-edge-security-policy"
   description = "Security policy to protect MCart from SQLi and DDoS attacks"
 
-  # Rule: Block common SQL Injection attempts
+  # Rule 1: Rate limiting - block abuse
   rule {
-    action   = "deny(403)"
-    priority = 1000
+    action   = "throttle"
+    priority = 100
     match {
-      expr {
-        expression = "evaluatePreconfiguredExpr('sqli-v33-stable')"
+      versioned_expr = "SRC_IPS_V1"
+      config {
+        src_ip_ranges = ["*"]
       }
     }
+    rate_limit_options {
+      conform_action = "allow"
+      exceed_action  = "deny(429)"
+      enforce_on_key = "IP"
+      rate_limit_threshold {
+        count        = 100
+        interval_sec = 60
+      }
+    }
+    description = "Rate limit: 100 requests per minute per IP"
   }
 
   # Default rule: Allow all other traffic
