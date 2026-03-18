@@ -15,5 +15,5 @@ COPY --from=build /app/dist/shop-app/browser /usr/share/nginx/html
 
 COPY src/web/storefront/nginx/nginx.conf /etc/nginx/conf.d/default.conf
 
-EXPOSE 8080
+EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]

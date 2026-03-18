@@ -18,7 +18,7 @@ env:
   REGION: 'us-central1'
   REPOSITORY: 'mcart-services'
   IMAGE_NAME: 'mcart-ui'
-  SERVICE_NAME: 'mcart-ui-service'
+  SERVICE_NAME: 'storefront-ui'
 
 jobs:
   build-and-lint:
@@ -100,4 +100,4 @@ jobs:
           service: ${{ env.SERVICE_NAME }}
           image: ${{ env.REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ env.REPOSITORY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
           region: ${{ env.REGION }}
-          flags: '--allow-unauthenticated'
+          flags: '--allow-unauthenticated --port=80'
