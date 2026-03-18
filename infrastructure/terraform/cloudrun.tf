@@ -6,10 +6,9 @@ resource "google_cloud_run_v2_service" "storefront" {
 
   template {
     containers {
-      # Use the official Google Hello-World image as a placeholder
       image = "us-docker.pkg.dev/cloudrun/container/hello"
       ports {
-        container_port = 8080 # Hello image listens on 8080
+        container_port = 8080
       }
     }
   }
