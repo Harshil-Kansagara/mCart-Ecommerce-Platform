@@ -22,6 +22,7 @@ env:
 
 jobs:
   build-and-lint:
+    environment: Development
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -43,6 +44,7 @@ jobs:
         run: npm run build -- --configuration=production
 
   containerize-and-push:
+    environment: Development
     needs: build-and-lint
     runs-on: ubuntu-latest
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
@@ -76,6 +78,7 @@ jobs:
             ${{ env.REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ env.REPOSITORY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
 
   deploy-to-cloud-run:
+    environment: Development
     needs: containerize-and-push
     runs-on: ubuntu-latest
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
