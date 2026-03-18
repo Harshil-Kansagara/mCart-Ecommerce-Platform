@@ -1,39 +1,42 @@
-# 1. Public Identity & Security
+# ------------------------------------------------------------------------------
+# 1. PUBLIC IDENTITY & SECURITY
+# ------------------------------------------------------------------------------
 resource "google_compute_global_address" "mcart_public_ip" {
   name = "mcart-global-ip"
 }
 
 resource "google_compute_managed_ssl_certificate" "mcart_cert" {
   name = "mcart-production-cert"
-
   managed {
-    domains = ["api.mcart.com", "shop.mcart.com"]
+    # Dynamically links the IP to the nip.io wildcard for SSL validation
+    domains = ["${google_compute_global_address.mcart_public_ip.address}.nip.io"]
   }
 }
 
-# Load Balancer backends
-# Backend A: Cloud CDN for Product Images (linked to GCS Bucket)
+# ------------------------------------------------------------------------------
+# 2. LOAD BALANCER BACKENDS
+# ------------------------------------------------------------------------------
+
+# Backend A: Cloud CDN for Product Images (GCS Bucket)
 resource "google_compute_backend_bucket" "cdn_backend" {
   name        = "mcart-cdn-backend"
   bucket_name = google_storage_bucket.product_images.name
   enable_cdn  = true
-
   cdn_policy {
     cache_mode       = "CACHE_ALL_STATIC"
-    default_ttl      = 3600 # 1 Hour
+    default_ttl      = 3600
     client_ttl       = 3600
-    max_ttl          = 86400 # 24 Hours
+    max_ttl          = 86400
     negative_caching = true
   }
 }
 
-# Backend B: GKE API's (Linked to the GKE Network Endpoint Group - NEG)
+# Backend B: GKE User Service (via Standalone NEG)
 resource "google_compute_backend_service" "user_backend" {
   name                  = "mcart-user-backend"
   protocol              = "HTTP"
   load_balancing_scheme = "EXTERNAL_MANAGED"
   timeout_sec           = 30
-  enable_cdn            = false
 
   security_policy = google_compute_security_policy.mcart_waf.id
   health_checks   = [google_compute_health_check.gke_health_check.id]
@@ -45,7 +48,20 @@ resource "google_compute_backend_service" "user_backend" {
   }
 }
 
-# Standard Health Check for the LB to verify Pod availability
+# Backend C: Cloud Run Frontend (via Serverless NEG)
+resource "google_compute_backend_service" "frontend_backend" {
+  name                  = "mcart-frontend-backend"
+  protocol              = "HTTP"
+  load_balancing_scheme = "EXTERNAL_MANAGED"
+  enable_cdn            = true
+  security_policy       = google_compute_security_policy.mcart_waf.id
+
+  backend {
+    group = google_compute_region_network_endpoint_group.frontend_neg.id
+  }
+}
+
+# Standard Health Check for GKE Pods
 resource "google_compute_health_check" "gke_health_check" {
   name = "mcart-gke-health-check"
   http_health_check {
@@ -54,20 +70,11 @@ resource "google_compute_health_check" "gke_health_check" {
   }
 }
 
-resource "google_compute_backend_service" "frontend_backend" {
-  name                  = "mcart-frontend-backend"
-  protocol              = "HTTP"
-  load_balancing_scheme = "EXTERNAL_MANAGED"
-  enable_cdn            = true
+# ------------------------------------------------------------------------------
+# 3. ROUTING LOGIC (URL MAPS)
+# ------------------------------------------------------------------------------
 
-  security_policy = google_compute_security_policy.mcart_waf.id
-
-  backend {
-    group = google_compute_region_network_endpoint_group.frontend_neg.id
-  }
-}
-
-# Global Routing
+# PRIMARY URL MAP: Handles HTTPS traffic
 resource "google_compute_url_map" "mcart_url_map" {
   name            = "mcart-global-url-map"
   default_service = google_compute_backend_service.frontend_backend.id
@@ -90,27 +97,24 @@ resource "google_compute_url_map" "mcart_url_map" {
       paths   = ["/api/v1/auth/*", "/api/v1/me/*", "/health/*", "/swagger/*", "/api/v1/users/*"]
       service = google_compute_backend_service.user_backend.id
     }
-
-    # Future: Add path_rule for /api/v1/product/* pointing to product_backend
   }
 }
 
-resource "google_compute_target_http_proxy" "http_proxy" {
-  name    = "mcart-http-proxy"
-  project = var.project_id
-  url_map = google_compute_url_map.mcart_url_map.id
+# REDIRECT URL MAP: Forces HTTP to HTTPS
+resource "google_compute_url_map" "https_redirect" {
+  name = "mcart-https-redirect"
+  default_url_redirect {
+    https_redirect         = true
+    redirect_response_code = "MOVED_PERMANENTLY_DEFAULT"
+    strip_query            = false
+  }
 }
 
-resource "google_compute_global_forwarding_rule" "http_forwarding_rule" {
-  name                  = "mcart-http-forwarding-rule"
-  project               = var.project_id
-  ip_address            = google_compute_global_address.mcart_public_ip.address
-  target                = google_compute_target_http_proxy.http_proxy.id
-  port_range            = "80"
-  load_balancing_scheme = "EXTERNAL_MANAGED"
-}
+# ------------------------------------------------------------------------------
+# 4. PROXIES & FORWARDING RULES
+# ------------------------------------------------------------------------------
 
-# HTTPS Proxy & Forwarding Rule
+# HTTPS Entry Point (Port 443)
 resource "google_compute_target_https_proxy" "https_proxy" {
   name             = "mcart-https-proxy"
   url_map          = google_compute_url_map.mcart_url_map.id
@@ -125,8 +129,24 @@ resource "google_compute_global_forwarding_rule" "https_forwarding_rule" {
   load_balancing_scheme = "EXTERNAL_MANAGED"
 }
 
+# HTTP Entry Point (Port 80) -> Forces Redirect
+resource "google_compute_target_http_proxy" "http_proxy" {
+  name    = "mcart-http-proxy"
+  url_map = google_compute_url_map.https_redirect.id
+}
 
-# Google API Gateway
+resource "google_compute_global_forwarding_rule" "http_forwarding_rule" {
+  name                  = "mcart-http-forwarding-rule"
+  ip_address            = google_compute_global_address.mcart_public_ip.address
+  target                = google_compute_target_http_proxy.http_proxy.id
+  port_range            = "80"
+  load_balancing_scheme = "EXTERNAL_MANAGED"
+}
+
+# ------------------------------------------------------------------------------
+# 5. GOOGLE API GATEWAY (Managed Gateway)
+# ------------------------------------------------------------------------------
+
 resource "google_api_gateway_api" "mcart_api" {
   provider     = google-beta
   api_id       = "mcart-api"
@@ -155,4 +175,11 @@ resource "google_api_gateway_gateway" "mcart_gw" {
   api_config = google_api_gateway_api_config.mcart_api_cfg.id
   gateway_id = "mcart-gateway"
   region     = var.region
+}
+
+# ------------------------------------------------------------------------------
+# OUTPUTS
+# ------------------------------------------------------------------------------
+output "mcart_base_url" {
+  value = "https://${google_compute_global_address.mcart_public_ip.address}.nip.io"
 }
