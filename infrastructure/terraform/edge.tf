@@ -54,10 +54,23 @@ resource "google_compute_health_check" "gke_health_check" {
   }
 }
 
+resource "google_compute_backend_service" "frontend_backend" {
+  name                  = "mcart-frontend-backend"
+  protocol              = "HTTP"
+  load_balancing_scheme = "EXTERNAL_MANAGED"
+  enable_cdn            = true
+
+  security_policy = google_compute_security_policy.mcart_waf.id
+
+  backend {
+    group = google_compute_region_network_endpoint_group.frontend_neg.id
+  }
+}
+
 # Global Routing
 resource "google_compute_url_map" "mcart_url_map" {
   name            = "mcart-global-url-map"
-  default_service = google_compute_backend_service.user_backend.id # TODO: change it later to a backend bucket or another backend service for non-API traffic
+  default_service = google_compute_backend_service.frontend_backend.id
 
   host_rule {
     hosts        = ["*"]
@@ -66,7 +79,7 @@ resource "google_compute_url_map" "mcart_url_map" {
 
   path_matcher {
     name            = "mcart-path-matcher"
-    default_service = google_compute_backend_service.user_backend.id
+    default_service = google_compute_backend_service.frontend_backend.id
 
     path_rule {
       paths   = ["/assets/*", "/images/*"]
@@ -143,12 +156,3 @@ resource "google_api_gateway_gateway" "mcart_gw" {
   gateway_id = "mcart-gateway"
   region     = var.region
 }
-
-# resource "google_compute_region_network_endpoint_group" "fe_serverless_neg" {
-#   name                  = "mcart-fe-serverless-neg"
-#   network_endpoint_type = "SERVERLESS"
-#   region                = var.region
-#   cloud_run {
-#     service = google_cloud_run_service.frontend_service.name
-#   }
-# }
