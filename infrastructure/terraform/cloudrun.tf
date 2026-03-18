@@ -6,9 +6,10 @@ resource "google_cloud_run_v2_service" "storefront" {
 
   template {
     containers {
-      image = "${var.region}-docker.pkg.dev/${var.project_id}/mcart-services/storefront-ui:latest"
+      # Use the official Google Hello-World image as a placeholder
+      image = "us-docker.pkg.dev/cloudrun/container/hello"
       ports {
-        container_port = 80
+        container_port = 8080 # Hello image listens on 8080
       }
     }
   }
