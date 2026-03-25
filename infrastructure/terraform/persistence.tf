@@ -77,6 +77,7 @@ resource "google_storage_bucket" "product_images" {
   location      = var.region
   force_destroy = true # Only for demo purposes
 
+  public_access_prevention    = "inherited"
   uniform_bucket_level_access = true
 
   # Performance: Auto-host images as public via CDN
@@ -84,6 +85,12 @@ resource "google_storage_bucket" "product_images" {
     main_page_suffix = "index.html"
     not_found_page   = "404.html"
   }
+}
+
+resource "google_storage_bucket_iam_member" "public_read" {
+  bucket = google_storage_bucket.product_images.name
+  role   = "roles/storage.objectViewer"
+  member = "allUsers"
 }
 
 # Elastic Search
