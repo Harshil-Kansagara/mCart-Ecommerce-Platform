@@ -110,12 +110,12 @@ resource "google_compute_url_map" "mcart_url_map" {
     }
 
     path_rule {
-      paths   = ["/api/v1/auth/*", "/api/v1/me/*", "/health/*", "/swagger/*", "/api/v1/users/*"]
+      paths   = ["/api/v1/auth/*", "/api/v1/me/*", "/api/v1/users/*", "/users/health/*", "/users/swagger/*"]
       service = google_compute_backend_service.user_backend.id
     }
 
     path_rule {
-      paths   = ["/api/v1/products/*", "/api/v1/categories/*", "/health/*", "/swagger/*"]
+      paths   = ["/api/v1/products/*", "/api/v1/categories/*", "/products/health/*", "/products/swagger/*"]
       service = google_compute_backend_service.product_backend.id
     }
   }

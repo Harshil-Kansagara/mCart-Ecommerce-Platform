@@ -31,8 +31,8 @@ ConfigurationManager configuration = builder.Configuration;
 
 #region Add Observability
 builder.Services.AddObservability(builder.Configuration,
-                                  activitySources: [ProductInstrumentation.ActivitySourceName],
-                                  meterNames: [ProductInstrumentation.MeterName]);
+                                    activitySources: [ProductInstrumentation.ActivitySourceName],
+                                    meterNames: [ProductInstrumentation.MeterName]);
 
 // Apply Custom Logging
 builder.Logging.ClearProviders();
@@ -80,7 +80,8 @@ builder.Services.AddAuthentication(options =>
 #endregion
 
 #region Authorization Providers
-builder.Services.AddAuthorization(options => {
+builder.Services.AddAuthorization(options =>
+{
     options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
     options.AddPolicy("CustomerPolicy", policy => policy.RequireRole("Customer", "Admin"));
 });
@@ -147,6 +148,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(options =>
     {
         options.SwaggerEndpoint("/openapi/v1.json", "v1");
+        options.RoutePrefix = "/products/swagger";
     });
 }
 
@@ -166,11 +168,11 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-app.MapHealthChecks("/health/live", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
+app.MapHealthChecks("products/health/live", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
 {
     Predicate = _ => false
 });
-app.MapHealthChecks("/health/ready", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
+app.MapHealthChecks("products/health/ready", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
 {
     Predicate = check => check.Tags.Contains("ready")
 });

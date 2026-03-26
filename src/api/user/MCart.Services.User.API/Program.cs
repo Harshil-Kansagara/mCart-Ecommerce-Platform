@@ -33,9 +33,9 @@ var builder = WebApplication.CreateBuilder(args);
 ConfigurationManager configuration = builder.Configuration;
 
 #region Add Observability
-builder.Services.AddObservability(builder.Configuration, 
-                                  activitySources: [UserInstrumentation.ActivitySourceName], 
-                                  meterNames: [UserInstrumentation.MeterName]);
+builder.Services.AddObservability(builder.Configuration,
+                                    activitySources: [UserInstrumentation.ActivitySourceName],
+                                    meterNames: [UserInstrumentation.MeterName]);
 
 // Apply Custom Logging
 builder.Logging.ClearProviders();
@@ -88,7 +88,8 @@ builder.Services.AddAuthentication(options =>
 #endregion
 
 #region Authorization Providers
-builder.Services.AddAuthorization(options => {
+builder.Services.AddAuthorization(options =>
+{
     options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
     options.AddPolicy("CustomerPolicy", policy => policy.RequireRole("Customer", "Admin"));
 });
@@ -112,7 +113,7 @@ builder.Services.AddSingleton<UserInstrumentation>();
 #endregion
 
 #region Register Cache
-builder.Services.Configure<RedisOptions>(builder.Configuration.GetSection(RedisOptions.SectionName)); 
+builder.Services.Configure<RedisOptions>(builder.Configuration.GetSection(RedisOptions.SectionName));
 var cacheSettings = builder.Configuration.GetSection(RedisOptions.SectionName).Get<RedisOptions>();
 builder.Services.AddSingleton<IConnectionMultiplexer>(ConnectionMultiplexer.Connect(cacheSettings!.ConnectionString));
 builder.Services.AddScoped<ICacheService, CacheService>();
@@ -150,6 +151,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(options =>
     {
         options.SwaggerEndpoint("/openapi/v1.json", "v1");
+        options.RoutePrefix = "/users/swagger";
     });
 }
 
@@ -169,11 +171,11 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-app.MapHealthChecks("/health/live", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
+app.MapHealthChecks("users/health/live", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
 {
     Predicate = _ => false
 });
-app.MapHealthChecks("/health/ready", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
+app.MapHealthChecks("users/health/ready", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
 {
     Predicate = _ => true
 });
