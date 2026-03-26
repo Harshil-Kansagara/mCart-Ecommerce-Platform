@@ -77,7 +77,7 @@ resource "google_storage_bucket" "product_images" {
   location      = var.region
   force_destroy = true # Only for demo purposes
 
-  public_access_prevention = "inherited" 
+  public_access_prevention    = "inherited"
   uniform_bucket_level_access = true
 
   # Performance: Auto-host images as public via CDN
