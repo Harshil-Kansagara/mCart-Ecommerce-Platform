@@ -177,3 +177,8 @@ resource "google_compute_network_peering" "mongo_peering" {
     mongodbatlas_network_container.atlas_container
   ]
 }
+
+resource "google_pubsub_subscription" "product_sync_sub" {
+  name  = "product-search-sync-sub"
+  topic = google_pubsub_topic.user_events.name
+}

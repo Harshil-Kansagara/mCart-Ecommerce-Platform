@@ -48,6 +48,22 @@ resource "google_compute_backend_service" "user_backend" {
   }
 }
 
+resource "google_compute_backend_service" "product_backend" {
+  name                  = "mcart-product-backend"
+  protocol              = "HTTP"
+  load_balancing_scheme = "EXTERNAL_MANAGED"
+  timeout_sec           = 30
+
+  security_policy = google_compute_security_policy.mcart_waf.id
+  health_checks   = [google_compute_health_check.gke_health_check.id]
+
+  backend {
+    group                 = google_compute_network_endpoint_group.mcart_product_neg.id
+    balancing_mode        = "RATE"
+    max_rate_per_endpoint = 1000
+  }
+}
+
 # Backend C: Cloud Run Frontend (via Serverless NEG)
 resource "google_compute_backend_service" "frontend_backend" {
   name                  = "mcart-frontend-backend"
@@ -96,6 +112,11 @@ resource "google_compute_url_map" "mcart_url_map" {
     path_rule {
       paths   = ["/api/v1/auth/*", "/api/v1/me/*", "/health/*", "/swagger/*", "/api/v1/users/*"]
       service = google_compute_backend_service.user_backend.id
+    }
+
+    path_rule {
+      paths   = ["/api/v1/products/*", "/api/v1/categories/*", "/health/*", "/swagger/*"]
+      service = google_compute_backend_service.product_backend.id
     }
   }
 }
