@@ -1,26 +1,54 @@
-<div class="pl-item"> <!-- This class comes from the theme for styling -->
-  <figure>
-     <a [routerLink]="['/product', product.id]">
-        <img [src]="'assets/' + product.imageUrl" alt="{{product.name}}">
-        <!-- Optional backside image logic can be added here -->
-     </a>
-     <label class="pl-badge" *ngIf="product.badge">{{product.badge}}</label>
-     <figcaption>
-        <a href="javascript:void(0)" class="pl-button pl-addcart" title="Add To Cart"><i class="icon-bag"></i></a>
-        <a [routerLink]="['/product', product.id]" class="pl-button pl-qview" title="View"><i class="icon-eye"></i></a>
-        <a href="javascript:void(0)" class="pl-button pl-compare" title="Compare"><i class="arrow_left-right_alt"></i></a>
-        <a href="javascript:void(0)" class="pl-button pl-wishlist" title="Add To Wish List"><i class="icon-heart"></i></a>
-     </figcaption>
+<div class="product-card">
+  <figure class="product-card__figure">
+    <a [routerLink]="['/product', product.id]">
+      <img
+        [src]="product.thumbnailUrl"
+        [alt]="product.title"
+        class="product-card__img"
+        loading="lazy"
+      />
+    </a>
+
+    <!-- Type badge (e.g. "Watches", "Tshirts") -->
+    @if (typeSpec) {
+      <span class="product-card__badge">{{ typeSpec }}</span>
+    }
+
+    <!-- Hover action row -->
+    <figcaption class="product-card__actions">
+      <a href="javascript:void(0)" class="pc-action" title="Add To Cart">
+        <i class="icon-bag"></i>
+      </a>
+      <a
+        [routerLink]="['/product', product.id]"
+        class="pc-action"
+        title="Quick View"
+      >
+        <i class="icon-eye"></i>
+      </a>
+      <a href="javascript:void(0)" class="pc-action" title="Wishlist">
+        <i class="icon-heart"></i>
+      </a>
+    </figcaption>
   </figure>
-  <div class="pl-caption">
-     <p class="pl-price-block">
-        <span class="pl-price-old" *ngIf="product.oldPrice">${{product.oldPrice}}</span>
-        <span class="pl-price">${{product.price}}</span>
-     </p>
-     <p class="pl-name">{{product.name}}</p>
-     <!-- Rating placeholder -->
-     <span class="stars-rating" *ngIf="product.rating">
-       <span class="stars"></span> <!-- Requires dynamic width logic for actual star count, skipped for POC -->
-     </span>
+
+  <div class="product-card__body">
+    <p class="product-card__name">{{ product.title }}</p>
+
+    <div class="product-card__meta">
+      @if (colorSpec) {
+        <span
+          class="product-card__color-dot"
+          [title]="colorSpec"
+          [style.background]="
+            'var(--color-' + colorSpec.toLowerCase() + ', #aaa)'
+          "
+        >
+        </span>
+      }
+      <span class="product-card__gender">{{ product.gender }}</span>
+    </div>
+
+    <p class="product-card__price">₹{{ product.price | number }}</p>
   </div>
 </div>

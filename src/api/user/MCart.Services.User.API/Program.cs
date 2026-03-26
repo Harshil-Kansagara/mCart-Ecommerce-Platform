@@ -45,7 +45,6 @@ builder.Logging.AddConsole();
 #region DbContext
 var customDbConnectionString = builder.Configuration.GetConnectionString("MCartUserConnection")
                                             ?? throw new InvalidOperationException("Connection string 'MCartUserConnection' not found.");
-Console.WriteLine(customDbConnectionString);
 var dataSourceBuilder = new NpgsqlDataSourceBuilder(customDbConnectionString);
 var buildedDataSource = dataSourceBuilder.Build();
 builder.Services.AddDbContext<UserDbContext>(options =>

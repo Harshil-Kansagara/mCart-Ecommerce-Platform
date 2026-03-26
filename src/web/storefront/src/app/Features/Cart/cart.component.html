@@ -1,92 +1,124 @@
 <div class="pg-header">
-   <div class="container">
-      <div class="row">
-         <div class="col-md-6 col-sm-12 title">
-            <h1>Shopping Cart</h1>
-         </div>
-         <div class="col-md-6 col-sm-12">
-            <div class="b-crumbs pull-right"><a routerLink="/">Home</a> <i class="arrow_carrot-right"></i> Cart</div>
-         </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-sm-12 title">
+        <h1>Shopping Cart</h1>
       </div>
-   </div>
+      <div class="col-md-6 col-sm-12">
+        <div class="b-crumbs pull-right">
+          <a routerLink="/">Home</a> <i class="arrow_carrot-right"></i> Cart
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="pg-body">
-   <div class="container-fluid" style="padding: 0 50px;">
-      <div class="gap-70 hidden-xs"></div>
-      
-      @if (cartService.items().length > 0) {
+  <div class="container-fluid" style="padding: 0 50px">
+    <div class="gap-70 hidden-xs"></div>
+
+    @if (cartService.items().length > 0) {
       <div class="row">
-         <div class="col-xs-12">
-            <div class="table-responsive">
-               <table class="table table-bordered cart-table">
-                  <thead>
-                     <tr>
-                        <th>Image</th>
-                        <th>Product Name</th>
-                        <th>Price</th>
-                        <th>Quantity</th>
-                        <th>Total</th>
-                        <th>Action</th>
-                     </tr>
-                  </thead>
-                  <tbody>
-                     @for (item of cartService.items(); track item.product.id) {
-                     <tr>
-                        <td class="text-center" style="width: 100px;">
-                           <a [routerLink]="['/product', item.product.id]">
-                              <img [src]="'assets/' + item.product.imageUrl" [alt]="item.product.name" style="max-width: 80px;">
-                           </a>
-                        </td>
-                        <td>
-                           <a [routerLink]="['/product', item.product.id]" class="product-name">{{ item.product.name }}</a>
-                        </td>
-                        <td>${{ item.product.price }}</td>
-                        <td>
-                           <input type="number" class="form-control input-sm" style="width: 60px; text-align: center;" min="1" [value]="item.quantity" (change)="updateQty(item.product.id, $any($event.target).value)">
-                        </td>
-                        <td>${{ item.product.price * item.quantity }}</td>
-                        <td class="text-center">
-                           <button class="btn btn-sm btn-danger" (click)="removeItem(item.product.id)"><i class="icon_close"></i></button>
-                        </td>
-                     </tr>
-                     }
-                  </tbody>
-               </table>
-            </div>
-         </div>
+        <div class="col-xs-12">
+          <div class="table-responsive">
+            <table class="table table-bordered cart-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product Name</th>
+                  <th>Price</th>
+                  <th>Quantity</th>
+                  <th>Total</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of cartService.items(); track item.product.id) {
+                  <tr>
+                    <td class="text-center" style="width: 100px">
+                      <a [routerLink]="['/product', item.product.id]">
+                        <img
+                          [src]="item.product.thumbnailUrl"
+                          [alt]="item.product.title"
+                          style="max-width: 80px"
+                        />
+                      </a>
+                    </td>
+                    <td>
+                      <a
+                        [routerLink]="['/product', item.product.id]"
+                        class="product-name"
+                        >{{ item.product.title }}</a
+                      >
+                    </td>
+                    <td>${{ item.product.price }}</td>
+                    <td>
+                      <input
+                        type="number"
+                        class="form-control input-sm"
+                        style="width: 60px; text-align: center"
+                        min="1"
+                        [value]="item.quantity"
+                        (change)="
+                          updateQty(item.product.id, $any($event.target).value)
+                        "
+                      />
+                    </td>
+                    <td>${{ item.product.price * item.quantity }}</td>
+                    <td class="text-center">
+                      <button
+                        class="btn btn-sm btn-danger"
+                        (click)="removeItem(item.product.id)"
+                      >
+                        <i class="icon_close"></i>
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
       <div class="gap-30"></div>
 
       <div class="row">
-         <div class="col-md-6">
-            <a routerLink="/shop" class="btn btn-default btn-lg"><i class="arrow_left"></i> Continue Shopping</a>
-         </div>
-         <div class="col-md-6">
-            <div class="text-right">
-               <table class="table table-bordered" style="width: auto; float: right;">
-                  <tr>
-                     <td><strong>Subtotal:</strong></td>
-                     <td>${{ cartService.cartTotal() }}</td>
-                  </tr>
-                  <tr>
-                     <td><strong>Order Total:</strong></td>
-                     <td class="text-primary product-price" style="font-size: 18px;">${{ cartService.cartTotal() }}</td>
-                  </tr>
-               </table>
-               <div class="clearfix"></div>
-               <a routerLink="/checkout" class="btn btn-yet-col btn-lg">Proceed to Checkout <i class="arrow_right"></i></a>
-            </div>
-         </div>
+        <div class="col-md-6">
+          <a routerLink="/shop" class="btn btn-default btn-lg"
+            ><i class="arrow_left"></i> Continue Shopping</a
+          >
+        </div>
+        <div class="col-md-6">
+          <div class="text-right">
+            <table
+              class="table table-bordered"
+              style="width: auto; float: right"
+            >
+              <tr>
+                <td><strong>Subtotal:</strong></td>
+                <td>${{ cartService.cartTotal() }}</td>
+              </tr>
+              <tr>
+                <td><strong>Order Total:</strong></td>
+                <td class="text-primary product-price" style="font-size: 18px">
+                  ${{ cartService.cartTotal() }}
+                </td>
+              </tr>
+            </table>
+            <div class="clearfix"></div>
+            <a routerLink="/checkout" class="btn btn-yet-col btn-lg"
+              >Proceed to Checkout <i class="arrow_right"></i
+            ></a>
+          </div>
+        </div>
       </div>
-
-      } @else {
-         <div class="alert alert-info text-center">
-            <h3>Your cart is empty!</h3>
-            <a routerLink="/shop" class="btn btn-primary">Go Shopping</a>
-         </div>
-      }
-      <div class="gap-70"></div>
-   </div>
+    } @else {
+      <div class="alert alert-info text-center">
+        <h3>Your cart is empty!</h3>
+        <a routerLink="/shop" class="btn btn-primary">Go Shopping</a>
+      </div>
+    }
+    <div class="gap-70"></div>
+  </div>
 </div>

@@ -1,0 +1,31 @@
+name: Product Service CI/CD
+
+on:
+    workflow_dispatch:
+    push:
+        branches:
+            - "master"
+        paths:
+            - "src/api/product/**"
+            - ".github/workflows/product-service-ci.yml"
+            - ".github/workflows/_dotnet-ci-template.yml"
+    pull_request:
+        branches:
+            - "master"
+        paths:
+            - "src/api/product/**"
+
+jobs:
+    call-template:
+        permissions:
+            contents: read
+            id-token: write
+        uses: ./.github/workflows/_dotnet-ci-template.yml
+        with:
+            service_name: "product-service"
+            project_path: "src/api/product/MCart.Services.Product.API/MCart.Services.Product.Web.API.csproj"
+            region: "us-central1"
+            cluster_name: "mcart-cluster"
+            namespace: "mcart-api"
+            deploy_enabled: true
+        secrets: inherit

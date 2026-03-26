@@ -1,19 +1,24 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../Core/Services/cart.service';
 
 @Component({
-    selector: 'app-checkout',
-    imports: [CommonModule, ReactiveFormsModule, RouterLink],
-    templateUrl: './checkout.component.html',
-    styleUrl: './checkout.component.scss'
+  selector: 'app-checkout',
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  templateUrl: './checkout.component.html',
+  styleUrl: './checkout.component.scss',
 })
 export class CheckoutComponent {
   cartService = inject(CartService);
   fb = inject(FormBuilder);
-  
+
   checkoutForm: FormGroup;
   isSubmitting = false;
 
@@ -28,7 +33,7 @@ export class CheckoutComponent {
       country: ['US', Validators.required],
       zipCode: ['', Validators.required],
       createAccount: [false],
-      paymentMethod: ['cod', Validators.required]
+      paymentMethod: ['cod', Validators.required],
     });
   }
 
@@ -39,16 +44,16 @@ export class CheckoutComponent {
     }
 
     this.isSubmitting = true;
-    
+
     const orderData = {
       billingDetails: this.checkoutForm.value,
       items: this.cartService.items(),
-      total: this.cartService.cartTotal()
+      total: this.cartService.cartTotal(),
     };
 
     console.log('Order Placed:', orderData);
     alert('Order placed successfully! Check console for details.');
-    
+
     // Simulate API call
     setTimeout(() => {
       this.cartService.clearCart();

@@ -1,1 +1,135 @@
 /* Product List Styles */
+
+.result-count {
+  font-size: 13px;
+  color: #666;
+}
+
+.ml-20 {
+  margin-left: 20px;
+}
+
+.products-list .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.pl-item-wrap {
+  display: flex;
+  margin-bottom: 24px;
+
+  app-product-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ---- Loading skeleton ---- */
+.products-skeleton {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 20px 0;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-card {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+.sk-img {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite;
+  border-radius: 6px;
+  aspect-ratio: 3 / 4;
+}
+
+.sk-title {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite;
+  border-radius: 6px;
+  height: 14px;
+  margin: 12px 14px 6px;
+}
+
+.sk-price {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite;
+  border-radius: 6px;
+  height: 16px;
+  width: 40%;
+  margin: 0 14px 14px;
+}
+
+/* ---- Empty state ---- */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #888;
+  font-size: 15px;
+}
+
+/* ---- List view ---- */
+.list-item-row {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.list-item-img {
+  width: 100px;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+}
+
+.list-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+}
+
+.list-item-name {
+  font-size: 14px;
+  color: #222;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.list-item-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #c0392b;
+  margin: 0;
+}
+
+.list-item-gender {
+  font-size: 12px;
+  color: #888;
+  margin: 0;
+}

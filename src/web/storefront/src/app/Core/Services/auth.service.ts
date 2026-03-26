@@ -27,12 +27,10 @@ export class AuthService {
   private readonly accessTokenSignal = signal<string | null>(null);
   private readonly currentUserSignal = signal<CurrentUser | null>(null);
 
-
   // Computed values
   isAuthenticated = computed(() => !!this.currentUserSignal());
-  accessToken     = this.accessTokenSignal.asReadonly();
-  currentUser     = this.currentUserSignal.asReadonly();
-
+  accessToken = this.accessTokenSignal.asReadonly();
+  currentUser = this.currentUserSignal.asReadonly();
 
   // URLs from environment
   private readonly authUrl = environment.apiUrls.auth;
@@ -57,9 +55,14 @@ export class AuthService {
         return;
       }
 
+      if (!localStorage.getItem('has_session')) {
+        resolve();
+        return;
+      }
+
       this.refreshToken().subscribe({
-        next:  () => resolve(),   // token restored → auth state set
-        error: () => resolve(),   // no valid cookie → stay anonymous
+        next: () => resolve(), // token restored → auth state set
+        error: () => resolve(), // no valid cookie → stay anonymous
       });
     });
   }
@@ -129,8 +132,11 @@ export class AuthService {
   }
 
   refreshToken(): Observable<LoginResponse> {
-    const token = this.accessTokenSignal() ?? sessionStorage.getItem('access_token');
-    const headers = new HttpHeaders(token ? { Authorization: `Bearer ${token}` } : {});
+    const token =
+      this.accessTokenSignal() ?? sessionStorage.getItem('access_token');
+    const headers = new HttpHeaders(
+      token ? { Authorization: `Bearer ${token}` } : {},
+    );
 
     return this.http
       .post<LoginResponse>(
@@ -142,13 +148,20 @@ export class AuthService {
         retry({
           count: 3,
           delay: (error, retryCount) => {
-            if (error instanceof HttpErrorResponse && (error.status === 401 || error.status === 403 || error.status === 400)) {
+            if (
+              error instanceof HttpErrorResponse &&
+              (error.status === 401 ||
+                error.status === 403 ||
+                error.status === 400)
+            ) {
               return throwError(() => error);
             }
             const delayMs = Math.pow(2, retryCount - 1) * 1000;
-            console.log(`[AuthService] Refresh failed. Retrying in ${delayMs}ms... (Attempt ${retryCount})`);
+            console.log(
+              `[AuthService] Refresh failed. Retrying in ${delayMs}ms... (Attempt ${retryCount})`,
+            );
             return timer(delayMs);
-          }
+          },
         }),
         tap((response) => {
           this.handleAuthSuccess(response);
@@ -160,6 +173,7 @@ export class AuthService {
     this.accessTokenSignal.set(null);
     this.currentUserSignal.set(null);
     sessionStorage.removeItem('access_token');
+    localStorage.removeItem('has_session');
     this.userService.clearProfile();
     this.router.navigate(['/login']);
   }
@@ -168,24 +182,28 @@ export class AuthService {
     if (response.accessToken) {
       this.accessTokenSignal.set(response.accessToken);
       sessionStorage.setItem('access_token', response.accessToken);
+      localStorage.setItem('has_session', 'true');
 
       // Decode token to get user details
       try {
         const decodedToken: any = jwtDecode(response.accessToken);
         const user: CurrentUser = {
-          id:    decodedToken.nameid || decodedToken.sub || '',
-          email: decodedToken.email  || decodedToken.unique_name || '',
-          name:  decodedToken.given_name || decodedToken.name || decodedToken.unique_name || '',
-          role:  decodedToken.role  || '',
+          id: decodedToken.nameid || decodedToken.sub || '',
+          email: decodedToken.email || decodedToken.unique_name || '',
+          name:
+            decodedToken.given_name ||
+            decodedToken.name ||
+            decodedToken.unique_name ||
+            '',
+          role: decodedToken.role || '',
         };
         this.currentUserSignal.set(user);
-
       } catch (e) {
         console.error('Failed to decode token', e);
         this.currentUserSignal.set(null);
       }
     }
-    
+
     // We expect the Refresh Token to be set in a cookie by the server
   }
 }

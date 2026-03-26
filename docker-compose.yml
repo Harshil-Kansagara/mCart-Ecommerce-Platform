@@ -2,103 +2,136 @@ version: "3.8"
 
 services:
   # 1. OpenTelemetry Collector
-  otel-collector:
-    image: otel/opentelemetry-collector-contrib:latest
-    container_name: mcart-otel-collector
-    command: ["--config=/etc/otel-collector-config.yaml"]
-    volumes:
-      - ./infrastructure/local/observability/otel-collector-config.yaml:/etc/otel-collector-config.yaml
-    ports:
-      - "4317:4317" # OTLP gRPC receiver (For your .NET apps)
-      - "4318:4318" # OTLP HTTP receiver
-      - "8889:8889" # Prometheus metrics exporter
-    depends_on:
-      - jaeger
-      - prometheus
+  # otel-collector:
+  #   image: otel/opentelemetry-collector-contrib:latest
+  #   container_name: mcart-otel-collector
+  #   command: ["--config=/etc/otel-collector-config.yaml"]
+  #   volumes:
+  #     - ./infrastructure/local/observability/otel-collector-config.yaml:/etc/otel-collector-config.yaml
+  #   ports:
+  #     - "4317:4317"
+  #     - "4318:4318"
+  #     - "8889:8889"
+  #   depends_on:
+  #     - jaeger
+  #     - prometheus
 
   # 2. Jaeger (The Trace Viewer)
-  jaeger:
-    image: jaegertracing/all-in-one:latest
-    container_name: mcart-jaeger
-    environment:
-      - COLLECTOR_OTLP_ENABLED=true
-    ports:
-      - "16686:16686" # UI (Open this in your browser)
-      - "4317" # Internal gRPC port
+  # jaeger:
+  #   image: jaegertracing/all-in-one:latest
+  #   container_name: mcart-jaeger
+  #   environment:
+  #     - COLLECTOR_OTLP_ENABLED=true
+  #   ports:
+  #     - "16686:16686"
+  #     - "4317"
 
   # 3. Prometheus (The Metrics Store)
-  prometheus:
-    image: prom/prometheus:latest
-    container_name: mcart-prometheus
-    volumes:
-      - ./infrastructure/local/observability/prometheus.yaml:/etc/prometheus/prometheus.yaml
-    command:
-      - "--config.file=/etc/prometheus/prometheus.yaml"
-      - "--storage.tsdb.path=/prometheus"
-    ports:
-      - "9090:9090"
+  # prometheus:
+  #   image: prom/prometheus:latest
+  #   container_name: mcart-prometheus
+  #   volumes:
+  #     - ./infrastructure/local/observability/prometheus.yaml:/etc/prometheus/prometheus.yaml
+  #   command:
+  #     - "--config.file=/etc/prometheus/prometheus.yaml"
+  #     - "--storage.tsdb.path=/prometheus"
+  #   ports:
+  #     - "9090:9090"
 
   # 4. Grafana (The Dashboard)
-  grafana:
-    image: grafana/grafana:latest
-    container_name: mcart-grafana
-    ports:
-      - "3000:3000"
-    environment:
-      - GF_SECURITY_ADMIN_PASSWORD=admin
-    depends_on:
-      - prometheus
+  # grafana:
+  #   image: grafana/grafana:latest
+  #   container_name: mcart-grafana
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     - GF_SECURITY_ADMIN_PASSWORD=admin
+  #   depends_on:
+  #     - prometheus
 
   # 5. DATABASES
-  postgres-user-db:
-    image: postgres:16-alpine
-    container_name: mcart-postgres-user
-    environment:
-      - POSTGRES_DB=mcart_user
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=password
-    ports:
-      - "5432:5432"
-    volumes:
-      - mcart_user_data:/var/lib/postgresql/data
+  # postgres-user-db:
+  #   image: postgres:16-alpine
+  #   container_name: mcart-postgres-user
+  #   environment:
+  #     - POSTGRES_DB=mcart_user
+  #     - POSTGRES_USER=postgres
+  #     - POSTGRES_PASSWORD=password
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - mcart_user_data:/var/lib/postgresql/data
 
-  # 6. Redis
-  redis-cache:
-    image: redis:7-alpine
-    container_name: mcart-redis
+  # 6. DATABASES - MongoDB (Product Catalogue)
+  mongodb-product-catalog:
+    image: mongo:7.0
+    container_name: mcart-mongodb-product
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password
     ports:
-      - "6379:6379"
+      - "27017:27017"
+    volumes:
+      - mcart_product_data:/data/db
+
+  # 7. Redis (Session & Hot Cache)
+  # redis-cache:
+  #   image: redis:7-alpine
+  #   container_name: mcart-redis
+  #   ports:
+  #     - "6379:6379"
+
+  # --- APPLICATION SERVICES ---
 
   # User Service
-  user-service:
-    build:
-      context: .
-      dockerfile: src/api/user/MCart.Services.User.API/Dockerfile
-    environment:
-      - ASPNETCORE_ENVIRONMENT=Development
-      - ConnectionStrings__MCartUserConnection=Host=postgres-user-db;Database=mcart_user;Username=postgres;Password=password
-      - Redis__ConnectionString=redis-cache:6379,abortConnect=false,connectTimeout=5000
-      - Observability__OtlpEndpoint=http://otel-collector:4317
-      - Jwt__Secret=KahkjSFrB1cKp4TdtJseHzeympdZlFV2
-    ports:
-      - "44399: 8080"
-    depends_on:
-      - postgres-user-db
-      - otel-collector
-      - redis-cache
+  # user-service:
+  #   build:
+  #     context: .
+  #     dockerfile: src/api/user/MCart.Services.User.API/Dockerfile
+  #   environment:
+  #     - ASPNETCORE_ENVIRONMENT=Development
+  #     - ConnectionStrings__MCartUserConnection=Host=postgres-user-db;Database=mcart_user;Username=postgres;Password=password
+  #     - Redis__ConnectionString=redis-cache:6379,abortConnect=false,connectTimeout=5000
+  #     - Observability__OtlpEndpoint=http://otel-collector:4317
+  #     - Jwt__Secret=KahkjSFrB1cKp4TdtJseHzeympdZlFV2
+  #   ports:
+  #     - "44399:8080"
+  #   depends_on:
+  #     - postgres-user-db
+  #     - otel-collector
+  #     - redis-cache
+
+  # Product Service
+  # product-service:
+  #   build:
+  #     context: .
+  #     dockerfile: src/api/product/MCart.Services.Product.API/Dockerfile
+  #   environment:
+  #     - ASPNETCORE_ENVIRONMENT=Development
+  #     - MongoDB__ConnectionString=mongodb://admin:password@mongodb-product-catalog:27017/?authSource=admin
+  #     - MongoDB__DatabaseName=mcart_product_catalog_dev
+  #     - MongoDB__UseTransactions=false
+  #     - Observability__OtlpEndpoint=http://otel-collector:4317
+  #   ports:
+  #     - "44398:8080"
+  #   depends_on:
+  #     - mongodb-product-catalog
+  #     - otel-collector
 
   # Storefront UI
-  storefront-ui:
-    build:
-      context: .
-      dockerfile: src/web/storefront/Dockerfile
-    ports:
-      - "4200:80"
-    environment:
-      - API_URL=http://localhost:44399/api/v1 # Points to the User Service
-    depends_on:
-      - user-service
+  # storefront-ui:
+  #   build:
+  #     context: .
+  #     dockerfile: src/web/storefront/Dockerfile
+  #   ports:
+  #     - "4200:80"
+  #   environment:
+  #     - API_URL=http://localhost:44399/api/v1
+  #   depends_on:
+  #     - user-service
+  #     - product-service
 
 # Standard: Use named volumes so data persists if you stop the containers
 volumes:
-  mcart_user_data:
+  # mcart_user_data:
+  mcart_product_data:

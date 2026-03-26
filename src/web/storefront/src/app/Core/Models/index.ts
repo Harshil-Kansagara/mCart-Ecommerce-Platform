@@ -9,3 +9,5 @@ export * from './api.models';
 export * from './auth.models';
 export * from './user.models';
 export * from './address.models';
+export * from './category.models';
+export * from './product.models';
