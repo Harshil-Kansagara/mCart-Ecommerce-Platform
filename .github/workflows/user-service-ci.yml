@@ -22,10 +22,13 @@ jobs:
       id-token: write
     uses: ./.github/workflows/_dotnet-ci-template.yml
     with:
-      service_name: "user-service"
-      project_path: "src/api/user/MCart.Services.User.API/MCart.Services.User.Web.API.csproj"
+      service_name: "user"
+      api_project_path: "src/api/user/MCart.Services.User.API/MCart.Services.User.Web.API.csproj"
       region: "us-central1"
       cluster_name: "mcart-cluster"
-      namespace: "mcart-api"
-      deploy_enabled: true
+      api_namespace: "mcart-api"
+      worker_namespace: "mcart-workers"
+      deploy_api_enabled: true
+      deploy_worker_enabled: false
     secrets: inherit
+

@@ -1,11 +1,12 @@
-serviceName: "user-service"
+serviceName: "user-api"
 namespace: "mcart-api"
-imageName: "user-service"
+imageName: "user-api"
 negName: "mcart-user-neg"
 
 serviceAccount:
   create: true
-  name: "user-service-sa"
+  name: "user-api-sa"
+  displayName: "Service Account for User API Service"
   annotations: 
     iam.gke.io/gcp-service-account: "mcart-secrets-reader@mcart-ecom-platform.iam.gserviceaccount.com"
 
@@ -39,7 +40,7 @@ config:
     Redis__DbIndex: 0
     Redis__Prefix: "usr:"
     AllowedHosts: "*"
-    Observability__ServiceName: "MCart-User-Service"
+    Observability__ServiceName: "MCart-User-API"
     Observability__OtlpEndpoint: "http://mcart-otel-collector.mcart-infra.svc.cluster.local:4317"
     Observability__ExportTraces: "true"
     Observability__ExportMetrics: "true"
@@ -50,7 +51,7 @@ config:
 
 secrets:
   enabled: true
-  secretName: "user-service-secrets"
+  secretName: "user-api-secrets"
   mappings:
     - envVar: "ConnectionStrings__MCartUserConnection"
       gcpSecretName: "USER_DB_CONNECTION_STRING"

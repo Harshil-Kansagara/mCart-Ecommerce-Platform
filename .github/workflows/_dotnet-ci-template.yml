@@ -6,8 +6,11 @@ on:
       service_name:
         required: true
         type: string
-      project_path:
+      api_project_path:
         required: true
+        type: string
+      worker_project_path:
+        required: false
         type: string
       region:
         required: true
@@ -16,12 +19,20 @@ on:
       cluster_name:
         required: true
         type: string
-      namespace:
-        required: true
-        type: string
-      deploy_enabled:
-        required: true
+      # --- API Configuration ---
+      deploy_api_enabled:
         type: boolean
+        default: true
+      api_namespace:
+        type: string
+        default: "mcart-api"
+      # --- Worker Configuration ---
+      deploy_worker_enabled:
+        type: boolean
+        default: false
+      worker_namespace:
+        type: string
+        default: "mcart-workers"
     secrets:
       GCP_PROJECT_ID:
         required: true
@@ -43,8 +54,12 @@ jobs:
         with:
           dotnet-version: "10.0.x"
 
-      - name: Restore Dependencies
-        run: dotnet restore ${{ inputs.project_path }}
+      - name: Restore API Dependencies
+        run: dotnet restore ${{ inputs.api_project_path }}
+
+      - name: Restore Worker Dependencies
+        if: inputs.deploy_worker_enabled == true
+        run: dotnet restore ${{ inputs.worker_project_path }}
 
   containerize-and-push:
     environment: Development
@@ -78,20 +93,64 @@ jobs:
           password: ${{ steps.auth.outputs.access_token }}
 
       # 3. BUILD & PUSH
-      - name: Build and Push Docker Image
+      - name: Build and Push API Docker Image
         uses: docker/build-push-action@v5
         with:
           context: .
-          file: ${{ inputs.project_path }}/../Dockerfile
+          file: ${{ inputs.api_project_path }}/../Dockerfile
           push: true
           tags: |
-            ${{ inputs.region }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/mcart-services/${{ inputs.service_name }}:latest
-            ${{ inputs.region }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/mcart-services/${{ inputs.service_name }}:${{ github.sha }}
+            ${{ inputs.region }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/mcart-services/${{ inputs.service_name }}-api:latest
+            ${{ inputs.region }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/mcart-services/${{ inputs.service_name }}-api:${{ github.sha }}
+            
+      - name: Build and Push Worker Docker Image
+        if: inputs.deploy_worker_enabled == true
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ${{ inputs.worker_project_path }}/../Dockerfile
+          push: true
+          tags: |
+            ${{ inputs.region }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/mcart-services/${{ inputs.service_name }}-worker:latest
+            ${{ inputs.region }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/mcart-services/${{ inputs.service_name }}-worker:${{ github.sha }}
 
-  deploy-to-gke:
+  deploy-api:
     environment: Development
     needs: containerize-and-push
-    if: inputs.deploy_enabled == true 
+    if: inputs.deploy_api_enabled == true 
+        && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: "read"
+      id-token: "write"
+
+    steps:
+      - uses: actions/checkout@v4
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SA_EMAIL }}
+
+      - name: Get GKE Credentials
+        uses: google-github-actions/get-gke-credentials@v2
+        with:
+          cluster_name: ${{ inputs.cluster_name }}
+          location: ${{ inputs.region }}
+
+      - name: Deploy API via Helm
+        run: |
+          helm upgrade --install ${{ inputs.service_name }}-api ./infrastructure/k8s/charts/mcart-service \
+          --namespace ${{ inputs.api_namespace }} \
+          --create-namespace \
+          -f ./infrastructure/k8s/charts/mcart-service/values-${{ inputs.service_name }}-api.yaml \
+          --set global.projectId=${{ secrets.GCP_PROJECT_ID }} \
+          --set image.tag=${{ github.sha }}
+
+  deploy-worker:
+    environment: Development
+    needs: containerize-and-push
+    if: inputs.deploy_worker_enabled == true 
         && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
 
@@ -112,12 +171,12 @@ jobs:
         with:
           cluster_name: ${{ inputs.cluster_name }}
           location: ${{ inputs.region }}
-
-      - name: Deploy via Helm
+          
+      - name: Deploy Worker via Helm
         run: |
-          helm upgrade --install ${{ inputs.service_name }} ./infrastructure/k8s/charts/mcart-service \
-          --namespace ${{ inputs.namespace }} \
+          helm upgrade --install ${{ inputs.service_name }}-worker ./infrastructure/k8s/charts/mcart-service \
+          --namespace ${{ inputs.worker_namespace }} \
           --create-namespace \
-          -f ./infrastructure/k8s/charts/mcart-service/values-${{ inputs.service_name }}.yaml \
+          -f ./infrastructure/k8s/charts/mcart-service/values-${{ inputs.service_name }}-worker.yaml \
           --set global.projectId=${{ secrets.GCP_PROJECT_ID }} \
           --set image.tag=${{ github.sha }}
