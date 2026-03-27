@@ -29,6 +29,12 @@ keda:
 ingress:
   enabled: true
 
+probes:
+  liveness:
+    path: /users/health/live
+  readiness:
+    path: /users/health/ready
+
 config:
   team: "Identity-team"
   extraSettings:

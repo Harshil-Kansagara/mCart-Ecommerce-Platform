@@ -28,6 +28,12 @@ keda:
 ingress:
   enabled: true
 
+probes:
+  liveness:
+    path: /products/health/live
+  readiness:
+    path: /products/health/ready
+
 config:
   team: "Product-team"
   extraSettings:
