@@ -1,0 +1,42 @@
+serviceName: "product-worker"
+namespace: "mcart-workers"
+imageName: "product-worker"
+negName: ""
+
+serviceAccount:
+  create: true
+  name: "product-worker-sa"
+  displayName: "Service Account for Product Worker Service"
+  annotations: 
+    iam.gke.io/gcp-service-account: "mcart-secrets-reader@mcart-ecom-platform.iam.gserviceaccount.com"
+
+replicaCount: 1
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+autoscaling:
+  enabled: false
+
+keda:
+  enabled: true
+  minReplicaCount: 0
+  maxReplicaCount: 2
+  subscriptionName: "product-search-sync-sub"
+
+ingress:
+  enabled: false
+
+config:
+  team: "Product-team"
+  extraSettings:
+    ASPNETCORE_ENVIRONMENT: "Development"
+    WORKER_MODE: "true"
+  
+secrets:
+  enabled: true
+  secretName: "product-worker-secrets"
+  mappings:
+    - envVar: "MongoDB__ConnectionString"
+      gcpSecretName: "PRODUCT_DB_CONNECTION_STRING"

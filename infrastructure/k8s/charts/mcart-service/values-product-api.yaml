@@ -1,0 +1,62 @@
+serviceName: "product-api"
+namespace: "mcart-api"
+imageName: "product-api"
+negName: "mcart-product-neg"
+
+serviceAccount:
+  create: true
+  name: "product-api-sa"
+  displayName: "Service Account for Product API Service"
+  annotations: 
+    iam.gke.io/gcp-service-account: "mcart-secrets-reader@mcart-ecom-platform.iam.gserviceaccount.com"
+
+replicaCount: 1
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 15
+  targetCPUUtilizationPercentage: 65
+
+keda:
+  enabled: false
+
+ingress:
+  enabled: true
+
+config:
+  team: "Product-team"
+  extraSettings:
+    ASPNETCORE_ENVIRONMENT: "Development"
+    Jwt__Issuer: "mcart-identity"
+    Jwt__Audience: "mcart-web-spa"
+    Jwt__AccessTokenExpirationMinutes: 15
+    Jwt__RefreshTokenExpirationDays: 7
+    Observability__ServiceName: "MCart-Product-API"
+    Observability__OtlpEndpoint: "http://mcart-otel-collector.mcart-infra.svc.cluster.local:4317"
+    Observability__ExportTraces: "true"
+    Observability__ExportMetrics: "true"
+    Observability__ExportLogs: "true"
+    Origin__FrontendLinks: "https://136.110.145.127.nip.io"
+    AllowedHosts: "*"
+    Redis__DbIndex: 0
+    Redis__Prefix: "prd:"
+    MongoDB__DatabaseName: "mcart_product_catalog_dev"
+    MongoDB__UseTransactions: "true"
+    Storage__BucketName: "mcart-ecom-platform-product-assets"
+    Storage__CdnBaseUrl: "/assets"
+  
+secrets:
+  enabled: true
+  secretName: "product-api-secrets"
+  mappings:
+    - envVar: "MongoDB__ConnectionString"
+      gcpSecretName: "PRODUCT_DB_CONNECTION_STRING"
+    - envVar: "Jwt__Secret"
+      gcpSecretName: "JWT_PRIMARY_SECRET"
+    - envVar: "Redis__ConnectionString"
+      gcpSecretName: "REDIS_CONNECTION_STRING"
