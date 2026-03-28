@@ -30,7 +30,9 @@
                 <li
                   class="cat-item"
                   [class.cat-item--active]="isActive(leaf)"
+                  tabindex="0"
                   (click)="selectCategory(leaf)"
+                  (keydown.enter)="selectCategory(leaf)"
                 >
                   {{ leaf.name }}
                 </li>

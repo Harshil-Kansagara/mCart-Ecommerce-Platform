@@ -1,48 +1,60 @@
 <div class="pg-header">
-   <div class="container">
-      <div class="row">
-         <div class="col-md-6 col-sm-12 title">
-            <h1>My Profile</h1>
-         </div>
-         <div class="col-md-6 col-sm-12">
-            <div class="b-crumbs pull-right"><a routerLink="/">Home</a> <i class="arrow_carrot-right"></i> My Profile</div>
-         </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-sm-12 title">
+        <h1>My Profile</h1>
       </div>
-   </div>
+      <div class="col-md-6 col-sm-12">
+        <div class="b-crumbs pull-right">
+          <a routerLink="/">Home</a> <i class="arrow_carrot-right"></i> My
+          Profile
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="pg-body">
-   <div class="container">
-      <div class="gap-40"></div>
+  <div class="container">
+    <div class="gap-40"></div>
 
-      <!-- Loading State -->
-      @if (isLoading()) {
-        <div class="profile-loading">
-          <div class="loading-spinner"></div>
-          <p>Loading your profile…</p>
-        </div>
-      }
+    <!-- Loading State -->
+    @if (isLoading()) {
+      <div class="profile-loading">
+        <div class="loading-spinner"></div>
+        <p>Loading your profile…</p>
+      </div>
+    }
 
-
-      <!-- Profile Layout -->
-      @if (!isLoading() && profile(); as p) {
+    <!-- Profile Layout -->
+    @if (!isLoading() && profile(); as p) {
       <div class="profile-layout">
-
         <!-- ─── LEFT SIDEBAR ─── -->
         <app-profile-sidebar />
 
         <!-- ─── RIGHT CONTENT PANEL ─── -->
         <main class="profile-content">
-
           <!-- ── PERSONAL INFORMATION section ── -->
           <section class="profile-section">
             <div class="profile-section-header">
               <h2>Personal Information</h2>
               @if (!isEditing()) {
                 <button class="profile-edit-btn" (click)="startEdit()">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
-                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    width="14"
+                    height="14"
+                  >
+                    <path
+                      d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                    />
+                    <path
+                      d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+                    />
                   </svg>
                   Edit
                 </button>
@@ -53,11 +65,11 @@
             @if (!isEditing()) {
               <div class="profile-fields-row">
                 <div class="profile-field">
-                  <label class="field-label">First Name</label>
+                  <span class="field-label">First Name</span>
                   <span class="profile-field-value">{{ p.firstName }}</span>
                 </div>
                 <div class="profile-field">
-                  <label class="field-label">Last Name</label>
+                  <span class="field-label">Last Name</span>
                   <span class="profile-field-value">{{ p.lastName }}</span>
                 </div>
               </div>
@@ -65,16 +77,34 @@
               <div class="profile-gender">
                 <p class="profile-gender-label">Your Gender</p>
                 <div class="profile-gender-options">
-                  <label class="gender-option">
-                    <input type="radio" name="gender_view" [checked]="p.gender === Gender.Male" disabled>
+                  <label class="gender-option" for="view-gender-male">
+                    <input
+                      id="view-gender-male"
+                      type="radio"
+                      name="gender_view"
+                      [checked]="p.gender === Gender.Male"
+                      disabled
+                    />
                     <span>Male</span>
                   </label>
-                  <label class="gender-option">
-                    <input type="radio" name="gender_view" [checked]="p.gender === Gender.Female" disabled>
+                  <label class="gender-option" for="view-gender-female">
+                    <input
+                      id="view-gender-female"
+                      type="radio"
+                      name="gender_view"
+                      [checked]="p.gender === Gender.Female"
+                      disabled
+                    />
                     <span>Female</span>
                   </label>
-                  <label class="gender-option">
-                    <input type="radio" name="gender_view" [checked]="p.gender === Gender.Other" disabled>
+                  <label class="gender-option" for="view-gender-other">
+                    <input
+                      id="view-gender-other"
+                      type="radio"
+                      name="gender_view"
+                      [checked]="p.gender === Gender.Other"
+                      disabled
+                    />
                     <span>Other</span>
                   </label>
                 </div>
@@ -86,27 +116,57 @@
               <div class="profile-fields-row">
                 <div class="profile-field-edit">
                   <label class="field-label" for="firstName">First Name</label>
-                  <input id="firstName" type="text" class="profile-input" [(ngModel)]="editForm.firstName" placeholder="First Name">
+                  <input
+                    id="firstName"
+                    type="text"
+                    class="profile-input"
+                    [(ngModel)]="editForm.firstName"
+                    placeholder="First Name"
+                  />
                 </div>
                 <div class="profile-field-edit">
                   <label class="field-label" for="lastName">Last Name</label>
-                  <input id="lastName" type="text" class="profile-input" [(ngModel)]="editForm.lastName" placeholder="Last Name">
+                  <input
+                    id="lastName"
+                    type="text"
+                    class="profile-input"
+                    [(ngModel)]="editForm.lastName"
+                    placeholder="Last Name"
+                  />
                 </div>
               </div>
 
               <div class="profile-gender">
                 <p class="profile-gender-label">Your Gender</p>
                 <div class="profile-gender-options">
-                  <label class="gender-option">
-                    <input type="radio" name="gender_edit" [value]="Gender.Male" [(ngModel)]="editForm.gender">
+                  <label class="gender-option" for="edit-gender-male">
+                    <input
+                      id="edit-gender-male"
+                      type="radio"
+                      name="gender_edit"
+                      [value]="Gender.Male"
+                      [(ngModel)]="editForm.gender"
+                    />
                     <span>Male</span>
                   </label>
-                  <label class="gender-option">
-                    <input type="radio" name="gender_edit" [value]="Gender.Female" [(ngModel)]="editForm.gender">
+                  <label class="gender-option" for="edit-gender-female">
+                    <input
+                      id="edit-gender-female"
+                      type="radio"
+                      name="gender_edit"
+                      [value]="Gender.Female"
+                      [(ngModel)]="editForm.gender"
+                    />
                     <span>Female</span>
                   </label>
-                  <label class="gender-option">
-                    <input type="radio" name="gender_edit" [value]="Gender.Other" [(ngModel)]="editForm.gender">
+                  <label class="gender-option" for="edit-gender-other">
+                    <input
+                      id="edit-gender-other"
+                      type="radio"
+                      name="gender_edit"
+                      [value]="Gender.Other"
+                      [(ngModel)]="editForm.gender"
+                    />
                     <span>Other</span>
                   </label>
                 </div>
@@ -131,13 +191,19 @@
             </div>
             @if (!isEditing()) {
               <div class="profile-field">
-                <span class="profile-field-value">{{ p.phone || '—' }}</span>
+                <span class="profile-field-value">{{ p.phone || "—" }}</span>
               </div>
             }
             @if (isEditing()) {
               <div class="profile-field-edit">
                 <label class="field-label" for="phone">Mobile Number</label>
-                <input id="phone" type="tel" class="profile-input" [(ngModel)]="editForm.phone" placeholder="e.g. +91 98765 43210">
+                <input
+                  id="phone"
+                  type="tel"
+                  class="profile-input"
+                  [(ngModel)]="editForm.phone"
+                  placeholder="e.g. +91 98765 43210"
+                />
               </div>
             }
           </section>
@@ -147,8 +213,11 @@
             <div class="profile-section-header">
               <h2>Account Status</h2>
             </div>
-            <span class="profile-status-badge" [class.active]="p.status.toLowerCase() === 'active'">
-              {{ p.status || 'Active' }}
+            <span
+              class="profile-status-badge"
+              [class.active]="p.status.toLowerCase() === 'active'"
+            >
+              {{ p.status || "Active" }}
             </span>
           </section>
 
@@ -158,7 +227,9 @@
               <h2>Member Since</h2>
             </div>
             <div class="profile-field">
-              <span class="profile-field-value">{{ p.createdAt | date:'mediumDate' }}</span>
+              <span class="profile-field-value">{{
+                p.createdAt | date: "mediumDate"
+              }}</span>
             </div>
           </section>
 
@@ -168,17 +239,30 @@
               @if (saveError()) {
                 <p class="save-error">{{ saveError() }}</p>
               }
-              <button class="btn-save" (click)="saveEdit()" [disabled]="isSaving()">
-                @if (isSaving()) { Saving… } @else { Save Changes }
+              <button
+                class="btn-save"
+                (click)="saveEdit()"
+                [disabled]="isSaving()"
+              >
+                @if (isSaving()) {
+                  Saving…
+                } @else {
+                  Save Changes
+                }
               </button>
-              <button class="btn-cancel" (click)="cancelEdit()" [disabled]="isSaving()">Cancel</button>
+              <button
+                class="btn-cancel"
+                (click)="cancelEdit()"
+                [disabled]="isSaving()"
+              >
+                Cancel
+              </button>
             </div>
           }
-
         </main>
       </div>
-      }
+    }
 
-      <div class="gap-40"></div>
-   </div>
+    <div class="gap-40"></div>
+  </div>
 </div>

@@ -28,10 +28,11 @@
             <div class="col-md-4">
               <div class="row no-gutter form-group">
                 <div class="col-md-4">
-                  <label class="cvo-label">Sort By</label>
+                  <label class="cvo-label" for="sortby">Sort By</label>
                 </div>
                 <div class="col-md-8">
                   <select
+                    id="sortby"
                     class="form-control cvo-control s-styled"
                     name="sortby"
                     (change)="onSortChange($event)"
@@ -47,10 +48,11 @@
             <div class="col-md-3 col-lg-2">
               <div class="row no-gutter form-group">
                 <div class="col-xs-4 col-md-5">
-                  <label class="cvo-label">Show</label>
+                  <label class="cvo-label" for="items-per-page">Show</label>
                 </div>
                 <div class="col-xs-8 col-md-7">
                   <select
+                    id="items-per-page"
                     class="form-control cvo-control s-styled"
                     name="items-per-page"
                     (change)="onSizeChange($event)"
@@ -71,7 +73,7 @@
                 >
               }
               <!-- View toggle -->
-              <label class="cvo-label ml-20">View</label>
+              <span class="cvo-label ml-20">View</span>
               <div class="cvo-view-type" role="tablist">
                 <ul class="list-inline">
                   <li [class.active]="viewMode() === 'grid'">

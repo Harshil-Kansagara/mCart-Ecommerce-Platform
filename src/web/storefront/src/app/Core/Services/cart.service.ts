@@ -29,7 +29,7 @@ export class CartService {
     effect(() => this.saveCart());
   }
 
-  addToCart(product: Product, quantity: number = 1): void {
+  addToCart(product: Product, quantity = 1): void {
     this._items.update((items) => {
       const existing = items.find((i) => i.product.id === product.id);
       if (existing) {

@@ -81,8 +81,9 @@
         <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
           <div class="row">
             <div class="col-md-6 form-group">
-              <label>First Name *</label>
+              <label for="firstName">First Name *</label>
               <input
+                id="firstName"
                 type="text"
                 class="form-control"
                 formControlName="firstName"
@@ -93,8 +94,9 @@
               />
             </div>
             <div class="col-md-6 form-group">
-              <label>Last Name *</label>
+              <label for="lastName">Last Name *</label>
               <input
+                id="lastName"
                 type="text"
                 class="form-control"
                 formControlName="lastName"
@@ -108,8 +110,9 @@
 
           <div class="row">
             <div class="col-md-6 form-group">
-              <label>Email Address *</label>
+              <label for="email">Email Address *</label>
               <input
+                id="email"
                 type="email"
                 class="form-control"
                 formControlName="email"
@@ -120,8 +123,9 @@
               />
             </div>
             <div class="col-md-6 form-group">
-              <label>Phone *</label>
+              <label for="phone">Phone *</label>
               <input
+                id="phone"
                 type="tel"
                 class="form-control"
                 formControlName="phone"
@@ -134,8 +138,9 @@
           </div>
 
           <div class="form-group">
-            <label>Address *</label>
+            <label for="address">Address *</label>
             <input
+              id="address"
               type="text"
               class="form-control"
               formControlName="address"
@@ -148,8 +153,9 @@
 
           <div class="row">
             <div class="col-md-6 form-group">
-              <label>City *</label>
+              <label for="city">City *</label>
               <input
+                id="city"
                 type="text"
                 class="form-control"
                 formControlName="city"
@@ -160,8 +166,9 @@
               />
             </div>
             <div class="col-md-6 form-group">
-              <label>Zip Code *</label>
+              <label for="zipCode">Zip Code *</label>
               <input
+                id="zipCode"
                 type="text"
                 class="form-control"
                 formControlName="zipCode"
@@ -174,8 +181,8 @@
           </div>
 
           <div class="form-group">
-            <label>Country *</label>
-            <select class="form-control" formControlName="country">
+            <label for="country">Country *</label>
+            <select id="country" class="form-control" formControlName="country">
               <option value="US">United States</option>
               <option value="UK">United Kingdom</option>
               <option value="CA">Canada</option>

@@ -1,211 +1,330 @@
 <div class="pg-header">
-   <div class="container">
-      <div class="row">
-         <div class="col-md-6 col-sm-12 title">
-            <h1>Manage Addresses</h1>
-         </div>
-         <div class="col-md-6 col-sm-12">
-            <div class="b-crumbs pull-right">
-               <a routerLink="/">Home</a>
-               <i class="arrow_carrot-right"></i>
-               <a routerLink="/profile">My Profile</a>
-               <i class="arrow_carrot-right"></i>
-               Manage Addresses
-            </div>
-         </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-sm-12 title">
+        <h1>Manage Addresses</h1>
       </div>
-   </div>
+      <div class="col-md-6 col-sm-12">
+        <div class="b-crumbs pull-right">
+          <a routerLink="/">Home</a>
+          <i class="arrow_carrot-right"></i>
+          <a routerLink="/profile">My Profile</a>
+          <i class="arrow_carrot-right"></i>
+          Manage Addresses
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="pg-body" (click)="closeMenu()">
-   <div class="container">
-      <div class="gap-40"></div>
+<div
+  class="pg-body"
+  (click)="closeMenu()"
+  (keydown.enter)="closeMenu()"
+  tabindex="0"
+>
+  <div class="container">
+    <div class="gap-40"></div>
 
-      <div class="profile-layout">
+    <div class="profile-layout">
+      <!-- ─── LEFT SIDEBAR ─── -->
+      <app-profile-sidebar />
 
-        <!-- ─── LEFT SIDEBAR ─── -->
-        <app-profile-sidebar />
+      <!-- ─── RIGHT CONTENT PANEL ─── -->
+      <main class="addresses-content">
+        <!-- ADD A NEW ADDRESS button (always visible when form is closed) -->
+        @if (!showForm()) {
+          <button class="add-address-btn" (click)="openForm()">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              width="16"
+              height="16"
+            >
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            ADD A NEW ADDRESS
+          </button>
+        }
 
-        <!-- ─── RIGHT CONTENT PANEL ─── -->
-        <main class="addresses-content">
+        <!-- ── INLINE ADD ADDRESS FORM ── -->
+        @if (showForm()) {
+          <div class="addr-form-card">
+            <h3 class="addr-form-title">
+              {{ editingId() ? "EDIT ADDRESS" : "ADD A NEW ADDRESS" }}
+            </h3>
 
-          <!-- ADD A NEW ADDRESS button (always visible when form is closed) -->
-          @if (!showForm()) {
-            <button class="add-address-btn" (click)="openForm()">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
-                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-              </svg>
-              ADD A NEW ADDRESS
-            </button>
-          }
-
-          <!-- ── INLINE ADD ADDRESS FORM ── -->
-          @if (showForm()) {
-            <div class="addr-form-card">
-              <h3 class="addr-form-title">{{ editingId() ? 'EDIT ADDRESS' : 'ADD A NEW ADDRESS' }}</h3>
-
-              <div class="addr-form-row">
-                <div class="addr-form-field addr-form-field--full">
-                  <input type="text" class="addr-input" placeholder="Address Line 1 (House No., Street, Area)"
-                         [(ngModel)]="form.addressLine1" name="addrLine1">
-                </div>
+            <div class="addr-form-row">
+              <div class="addr-form-field addr-form-field--full">
+                <input
+                  type="text"
+                  class="addr-input"
+                  placeholder="Address Line 1 (House No., Street, Area)"
+                  [(ngModel)]="form.addressLine1"
+                  name="addrLine1"
+                />
               </div>
+            </div>
 
-              <div class="addr-form-row">
-                <div class="addr-form-field addr-form-field--full">
-                  <input type="text" class="addr-input" placeholder="Address Line 2 (Landmark, Locality) · Optional"
-                         [(ngModel)]="form.addressLine2" name="addrLine2">
-                </div>
+            <div class="addr-form-row">
+              <div class="addr-form-field addr-form-field--full">
+                <input
+                  type="text"
+                  class="addr-input"
+                  placeholder="Address Line 2 (Landmark, Locality) · Optional"
+                  [(ngModel)]="form.addressLine2"
+                  name="addrLine2"
+                />
               </div>
+            </div>
 
-              <div class="addr-form-row">
-                <div class="addr-form-field">
-                  <input type="text" class="addr-input" placeholder="City / District / Town"
-                         [(ngModel)]="form.city" name="addrCity">
-                </div>
-                <div class="addr-form-field">
-                  <select class="addr-input addr-select" [(ngModel)]="form.state" name="addrState">
-                    <option value="" disabled>--Select State--</option>
-                    @for (s of states; track s) {
-                      <option [value]="s">{{ s }}</option>
-                    }
-                  </select>
-                </div>
+            <div class="addr-form-row">
+              <div class="addr-form-field">
+                <input
+                  type="text"
+                  class="addr-input"
+                  placeholder="City / District / Town"
+                  [(ngModel)]="form.city"
+                  name="addrCity"
+                />
               </div>
-
-              <div class="addr-form-row">
-                <div class="addr-form-field">
-                  <input type="text" class="addr-input" placeholder="Postal Code"
-                         [(ngModel)]="form.postalCode" name="addrPostal" maxlength="10">
-                </div>
-                <div class="addr-form-field">
-                  <input type="text" class="addr-input" placeholder="Country"
-                         [(ngModel)]="form.country" name="addrCountry">
-                </div>
+              <div class="addr-form-field">
+                <select
+                  class="addr-input addr-select"
+                  [(ngModel)]="form.state"
+                  name="addrState"
+                >
+                  <option value="" disabled>--Select State--</option>
+                  @for (s of states; track s) {
+                    <option [value]="s">{{ s }}</option>
+                  }
+                </select>
               </div>
+            </div>
 
-              <div class="addr-type-section">
-                <p class="addr-type-label">Address Type</p>
-                <div class="addr-type-options">
-                  <label class="addr-type-option">
-                    <input type="radio" name="addrLabel" [value]="AddressLabel.Home" [(ngModel)]="form.label">
-                    <span>Home</span>
-                  </label>
-                  <label class="addr-type-option">
-                    <input type="radio" name="addrLabel" [value]="AddressLabel.Office" [(ngModel)]="form.label">
-                    <span>Office</span>
-                  </label>
-                </div>
+            <div class="addr-form-row">
+              <div class="addr-form-field">
+                <input
+                  type="text"
+                  class="addr-input"
+                  placeholder="Postal Code"
+                  [(ngModel)]="form.postalCode"
+                  name="addrPostal"
+                  maxlength="10"
+                />
               </div>
+              <div class="addr-form-field">
+                <input
+                  type="text"
+                  class="addr-input"
+                  placeholder="Country"
+                  [(ngModel)]="form.country"
+                  name="addrCountry"
+                />
+              </div>
+            </div>
 
-              <div class="addr-default-check">
-                <label class="addr-default-label">
-                  <input type="checkbox" [(ngModel)]="form.isDefault" name="addrIsDefault">
-                  <span>Set as default address</span>
+            <div class="addr-type-section">
+              <p class="addr-type-label">Address Type</p>
+              <div class="addr-type-options">
+                <label class="addr-type-option">
+                  <input
+                    type="radio"
+                    name="addrLabel"
+                    [value]="AddressLabel.Home"
+                    [(ngModel)]="form.label"
+                  />
+                  <span>Home</span>
+                </label>
+                <label class="addr-type-option">
+                  <input
+                    type="radio"
+                    name="addrLabel"
+                    [value]="AddressLabel.Office"
+                    [(ngModel)]="form.label"
+                  />
+                  <span>Office</span>
                 </label>
               </div>
-
-              @if (saveError()) {
-                <p class="addr-save-error">{{ saveError() }}</p>
-              }
-
-              <div class="addr-form-actions">
-                <button class="addr-btn-save" (click)="saveAddress()" [disabled]="isSaving()">
-                  {{ isSaving() ? 'SAVING…' : (editingId() ? 'UPDATE' : 'SAVE') }}
-                </button>
-                <button class="addr-btn-cancel" (click)="cancelForm()" [disabled]="isSaving()">CANCEL</button>
-              </div>
             </div>
-          }
 
-          <!-- Loading -->
-          @if (isLoading()) {
-            <div class="addr-loading">
-              <div class="addr-spinner"></div>
+            <div class="addr-default-check">
+              <label class="addr-default-label">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="form.isDefault"
+                  name="addrIsDefault"
+                />
+                <span>Set as default address</span>
+              </label>
             </div>
-          }
 
-          <!-- Delete error banner -->
-          @if (deleteError()) {
-            <div class="addr-delete-error">
-              <span>{{ deleteError() }}</span>
-              <button class="addr-delete-error-close" (click)="deleteError.set(null)" aria-label="Dismiss">&times;</button>
+            @if (saveError()) {
+              <p class="addr-save-error">{{ saveError() }}</p>
+            }
+
+            <div class="addr-form-actions">
+              <button
+                class="addr-btn-save"
+                (click)="saveAddress()"
+                [disabled]="isSaving()"
+              >
+                {{ isSaving() ? "SAVING…" : editingId() ? "UPDATE" : "SAVE" }}
+              </button>
+              <button
+                class="addr-btn-cancel"
+                (click)="cancelForm()"
+                [disabled]="isSaving()"
+              >
+                CANCEL
+              </button>
             </div>
-          }
+          </div>
+        }
 
-          <!-- ── Address cards ── -->
-          @if (!isLoading()) {
-            @for (addr of addresses(); track addr.id) {
-              <div class="address-card">
+        <!-- Loading -->
+        @if (isLoading()) {
+          <div class="addr-loading">
+            <div class="addr-spinner"></div>
+          </div>
+        }
 
-                <!-- Card header: label badge + three-dot menu -->
-                <div class="address-card-header">
-                  <span class="addr-label-badge" [class.office]="addr.label === AddressLabel.Office">
-                    {{ labelName(addr.label) }}
-                  </span>
+        <!-- Delete error banner -->
+        @if (deleteError()) {
+          <div class="addr-delete-error">
+            <span>{{ deleteError() }}</span>
+            <button
+              class="addr-delete-error-close"
+              (click)="deleteError.set(null)"
+              aria-label="Dismiss"
+            >
+              &times;
+            </button>
+          </div>
+        }
 
-                  <!-- Three-dot menu -->
-                  <div class="addr-menu-wrap">
-                    <button class="addr-menu-btn"
-                            (click)="toggleMenu(addr.id, $event)"
-                            [class.open]="activeMenuId() === addr.id"
-                            aria-label="Address options">
-                      <span></span><span></span><span></span>
-                    </button>
+        <!-- ── Address cards ── -->
+        @if (!isLoading()) {
+          @for (addr of addresses(); track addr.id) {
+            <div class="address-card">
+              <!-- Card header: label badge + three-dot menu -->
+              <div class="address-card-header">
+                <span
+                  class="addr-label-badge"
+                  [class.office]="addr.label === AddressLabel.Office"
+                >
+                  {{ labelName(addr.label) }}
+                </span>
 
-                    @if (activeMenuId() === addr.id) {
-                      <div class="addr-menu-dropdown" (click)="$event.stopPropagation()">
-                        <button class="addr-menu-item" (click)="startEdit(addr.id)">
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14">
-                            <path d="M13.586 3.586a2 2 0 1 1 2.828 2.828L7 15.828 3 17l1.172-4L13.586 3.586z"/>
-                          </svg>
-                          Edit
-                        </button>
-                        <button class="addr-menu-item addr-menu-item--delete" (click)="deleteAddress(addr.id)">
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14">
-                            <polyline points="3 6 5 6 17 6"/>
-                            <path d="M8 6V4h4v2M19 6l-1 12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2L1 6"/>
-                            <line x1="10" y1="11" x2="10" y2="16"/>
-                          </svg>
-                          Delete
-                        </button>
-                      </div>
-                    }
-                  </div>
+                <!-- Three-dot menu -->
+                <div class="addr-menu-wrap">
+                  <button
+                    class="addr-menu-btn"
+                    (click)="toggleMenu(addr.id, $event)"
+                    [class.open]="activeMenuId() === addr.id"
+                    aria-label="Address options"
+                  >
+                    <span></span><span></span><span></span>
+                  </button>
+
+                  @if (activeMenuId() === addr.id) {
+                    <div
+                      class="addr-menu-dropdown"
+                      (click)="$event.stopPropagation()"
+                      (keydown.enter)="$event.stopPropagation()"
+                      tabindex="0"
+                    >
+                      <button
+                        class="addr-menu-item"
+                        (click)="startEdit(addr.id)"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          width="14"
+                          height="14"
+                        >
+                          <path
+                            d="M13.586 3.586a2 2 0 1 1 2.828 2.828L7 15.828 3 17l1.172-4L13.586 3.586z"
+                          />
+                        </svg>
+                        Edit
+                      </button>
+                      <button
+                        class="addr-menu-item addr-menu-item--delete"
+                        (click)="deleteAddress(addr.id)"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          width="14"
+                          height="14"
+                        >
+                          <polyline points="3 6 5 6 17 6" />
+                          <path
+                            d="M8 6V4h4v2M19 6l-1 12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2L1 6"
+                          />
+                          <line x1="10" y1="11" x2="10" y2="16" />
+                        </svg>
+                        Delete
+                      </button>
+                    </div>
+                  }
                 </div>
-
-                <!-- Card body -->
-                <p class="addr-line1">{{ addr.addressLine1 }}</p>
-                @if (addr.addressLine2) {
-                  <p class="addr-line2">{{ addr.addressLine2 }}</p>
-                }
-                <p class="addr-city-line">
-                  {{ addr.city }}, {{ addr.state }} – <strong>{{ addr.postalCode }}</strong>
-                </p>
-                <p class="addr-country">{{ addr.country }}</p>
-
-                @if (addr.isDefault) {
-                  <span class="addr-default-badge">Default</span>
-                }
               </div>
-            }
 
-            <!-- Empty state -->
-            @if (addresses().length === 0 && !showForm()) {
-              <div class="addr-empty">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" width="48" height="48">
-                  <path d="M17.657 16.657 13.414 20.9a1.998 1.998 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0z"/>
-                  <path d="M15 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
-                </svg>
-                <p>No saved addresses yet.</p>
-                <span>Click the button above to add your first address.</span>
-              </div>
-            }
+              <!-- Card body -->
+              <p class="addr-line1">{{ addr.addressLine1 }}</p>
+              @if (addr.addressLine2) {
+                <p class="addr-line2">{{ addr.addressLine2 }}</p>
+              }
+              <p class="addr-city-line">
+                {{ addr.city }}, {{ addr.state }} –
+                <strong>{{ addr.postalCode }}</strong>
+              </p>
+              <p class="addr-country">{{ addr.country }}</p>
+
+              @if (addr.isDefault) {
+                <span class="addr-default-badge">Default</span>
+              }
+            </div>
           }
 
-        </main>
-      </div>
+          <!-- Empty state -->
+          @if (addresses().length === 0 && !showForm()) {
+            <div class="addr-empty">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+                width="48"
+                height="48"
+              >
+                <path
+                  d="M17.657 16.657 13.414 20.9a1.998 1.998 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0z"
+                />
+                <path d="M15 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+              </svg>
+              <p>No saved addresses yet.</p>
+              <span>Click the button above to add your first address.</span>
+            </div>
+          }
+        }
+      </main>
+    </div>
 
-      <div class="gap-40"></div>
-   </div>
+    <div class="gap-40"></div>
+  </div>
 </div>

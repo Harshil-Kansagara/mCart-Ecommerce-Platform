@@ -81,10 +81,10 @@
               <!-- Dynamic Specs Renderer -->
               @for (spec of p.specs; track spec.k) {
                 <div class="form-group row" style="margin-bottom: 12px">
-                  <label
+                  <span
                     class="col-sm-3 col-form-label"
                     style="font-weight: 600"
-                    >{{ spec.k }}</label
+                    >{{ spec.k }}</span
                   >
                   <div class="col-sm-9" style="padding-top: 7px">
                     @if (
@@ -110,7 +110,7 @@
 
               <!-- Quantity & Add to Cart -->
               <div class="form-group row">
-                <label class="col-sm-3 col-form-label">Quantity</label>
+                <span class="col-sm-3 col-form-label">Quantity</span>
                 <div class="col-sm-9">
                   <div
                     class="qty-changer"
