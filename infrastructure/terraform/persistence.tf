@@ -125,12 +125,11 @@ resource "mongodbatlas_project" "mcart_project" {
 
 #mongodb cluster on GCP Infrastructure
 resource "mongodbatlas_cluster" "product_catalog" {
-  project_id   = mongodbatlas_project.mcart_project.id
-  name         = "mcart-product-cluster"
-  cluster_type = "REPLICASET"
+  project_id = mongodbatlas_project.mcart_project.id
+  name       = "mcart-product-cluster"
 
-  provider_name               = "GCP"
-  provider_instance_size_name = "M10"
+  provider_name               = "Tenant"
+  provider_instance_size_name = "M0"
   provider_region_name        = "CENTRAL_US"
 
   mongo_db_major_version       = "7.0"
@@ -151,32 +150,32 @@ resource "mongodbatlas_database_user" "product_svc_user" {
   }
 }
 
-resource "mongodbatlas_network_container" "atlas_container" {
-  project_id       = mongodbatlas_project.mcart_project.id
-  atlas_cidr_block = "192.168.248.0/21"
-  provider_name    = "GCP"
-  regions          = ["CENTRAL_US"]
-}
+# resource "mongodbatlas_network_container" "atlas_container" {
+#   project_id       = mongodbatlas_project.mcart_project.id
+#   atlas_cidr_block = "192.168.248.0/21"
+#   provider_name    = "GCP"
+#   regions          = ["CENTRAL_US"]
+# }
 
-# Network Peering
-resource "mongodbatlas_network_peering" "gcp_peering" {
-  project_id     = mongodbatlas_project.mcart_project.id
-  container_id   = mongodbatlas_cluster.product_catalog.container_id
-  provider_name  = "GCP"
-  network_name   = google_compute_network.main.name
-  gcp_project_id = var.project_id
-}
+# # Network Peering
+# resource "mongodbatlas_network_peering" "gcp_peering" {
+#   project_id     = mongodbatlas_project.mcart_project.id
+#   container_id   = mongodbatlas_cluster.product_catalog.container_id
+#   provider_name  = "GCP"
+#   network_name   = google_compute_network.main.name
+#   gcp_project_id = var.project_id
+# }
 
-resource "google_compute_network_peering" "mongo_peering" {
-  name         = "mcart-mongodb-peering"
-  network      = google_compute_network.main.self_link
-  peer_network = "projects/${mongodbatlas_network_peering.gcp_peering.atlas_gcp_project_id}/global/networks/${mongodbatlas_network_peering.gcp_peering.atlas_vpc_name}"
-  # peer_network = "projects/p-rrtdke5edsvmjjpzbeuhbiwy/global/networks/nt-69b148749e20e00ef9e18741-kljk6xi5"
+# resource "google_compute_network_peering" "mongo_peering" {
+#   name         = "mcart-mongodb-peering"
+#   network      = google_compute_network.main.self_link
+#   peer_network = "projects/${mongodbatlas_network_peering.gcp_peering.atlas_gcp_project_id}/global/networks/${mongodbatlas_network_peering.gcp_peering.atlas_vpc_name}"
+#   # peer_network = "projects/p-rrtdke5edsvmjjpzbeuhbiwy/global/networks/nt-69b148749e20e00ef9e18741-kljk6xi5"
 
-  depends_on = [
-    mongodbatlas_network_container.atlas_container
-  ]
-}
+#   depends_on = [
+#     mongodbatlas_network_container.atlas_container
+#   ]
+# }
 
 resource "google_pubsub_subscription" "product_sync_sub" {
   name  = "product-search-sync-sub"
