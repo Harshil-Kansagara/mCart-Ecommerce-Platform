@@ -22,6 +22,7 @@ using MCart.Services.User.Utils.Identity;
 
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -403,16 +404,30 @@ namespace MCart.Services.User.Services
             var stateMetadata = new ExternalAuthStateDto(authProvider.ToString(), codeVerifier);
             await _cacheService.SetAsync($"auth_state:{state}", stateMetadata, TimeSpan.FromMinutes(5), ct);
 
+            var fbQueryParams = new Dictionary<string, string?>
+            {
+                ["client_id"] = _fbOptions.Value.AppId,
+                ["redirect_uri"] = _fbOptions.Value.CallbackUrl,
+                ["state"] = state,
+                ["scope"] = "email,public_profile",
+                ["code_challenge"] = codeChallenge,
+                ["code_challenge_method"] = "S256"
+            };
+
+            var twitterQueryParams = new Dictionary<string, string?>
+            {
+                ["client_id"] = _twitterOptions.Value.ClientId,
+                ["redirect_uri"] = _twitterOptions.Value.CallbackUrl,
+                ["response_type"] = "code",
+                ["scope"] = "users.read tweet.read email",
+                ["state"] = state,
+                ["code_challenge"] = codeChallenge,
+                ["code_challenge_method"] = "S256"
+            };
+
             string redirectUrl = authProvider switch
             {
-                AuthProvider.Facebook =>
-                    $"https://www.facebook.com/v19.0/dialog/oauth?" +
-                    $"client_id={_fbOptions.Value.AppId}&" +
-                    $"redirect_uri={_fbOptions.Value.CallbackUrl}&" +
-                    $"state={state}&" +
-                    $"scope=email,public_profile" +
-                    $"code_challenge={codeChallenge}&" +
-                    $"code_challenge_method=S256",
+                AuthProvider.Facebook => QueryHelpers.AddQueryString("https://www.facebook.com/v19.0/dialog/oauth", fbQueryParams),
 
                 AuthProvider.Google =>
                     $"https://accounts.google.com/o/oauth2/v2/auth?" +
@@ -425,15 +440,7 @@ namespace MCart.Services.User.Services
                     $"code_challenge_method=S256&" +
                     $"access_type=offline",
 
-                AuthProvider.Twitter =>
-                    $"https://twitter.com/i/oauth2/authorize?" +
-                    $"client_id={_twitterOptions.Value.ClientId}&" +
-                    $"redirect_uri={Uri.EscapeDataString(_twitterOptions.Value.CallbackUrl)}&" +
-                    $"response_type=code&" +
-                    $"scope=users.read%20tweet.read%20email&" +
-                    $"state={state}&" +
-                    $"code_challenge={codeChallenge}&" +
-                    $"code_challenge_method=S256",
+                AuthProvider.Twitter => QueryHelpers.AddQueryString("https://twitter.com/i/oauth2/authorize", twitterQueryParams),
 
                 _ => string.Empty
             };

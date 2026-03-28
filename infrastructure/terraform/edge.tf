@@ -29,6 +29,9 @@ resource "google_compute_backend_bucket" "cdn_backend" {
     max_ttl          = 86400
     negative_caching = true
   }
+  custom_response_headers = [
+    "X-Cache-Status: {cdn_cache_status}"
+  ]
 }
 
 # Backend B: GKE User Service (via Standalone NEG)
