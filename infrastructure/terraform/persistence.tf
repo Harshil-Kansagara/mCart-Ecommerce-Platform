@@ -132,7 +132,7 @@ resource "mongodbatlas_cluster" "product_catalog" {
   provider_instance_size_name = "M0"
   provider_region_name        = "CENTRAL_US"
 
-  mongo_db_major_version       = "7.0"
+  mongo_db_major_version       = "8.0"
   auto_scaling_compute_enabled = false
   backing_provider_name        = "GCP"
 }
