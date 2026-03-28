@@ -128,7 +128,7 @@ resource "mongodbatlas_cluster" "product_catalog" {
   project_id = mongodbatlas_project.mcart_project.id
   name       = "mcart-product-cluster"
 
-  provider_name               = "Tenant"
+  provider_name               = "TENANT"
   provider_instance_size_name = "M0"
   provider_region_name        = "CENTRAL_US"
 
