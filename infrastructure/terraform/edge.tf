@@ -134,7 +134,7 @@ resource "google_compute_url_map" "mcart_url_map" {
     }
 
     path_rule {
-      paths   = ["/api/v1/products/*", "/api/v1/categories/*", "/products/health/*", "/products/swagger/*"]
+      paths   = ["/api/v1/products/*", "/api/v1/products", "/api/v1/categories/*", "/api/v1/categories", "/products/health/*", "/products/swagger/*"]
       service = google_compute_backend_service.product_backend.id
     }
   }

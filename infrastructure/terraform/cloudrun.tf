@@ -12,6 +12,15 @@ resource "google_cloud_run_v2_service" "storefront" {
       }
     }
   }
+
+  lifecycle {
+    ignore_changes = [
+      template[0].containers[0].image,
+      labels,
+      template[0].labels,
+      template[0].annotations,
+    ]
+  }
 }
 
 resource "google_compute_region_network_endpoint_group" "frontend_neg" {
