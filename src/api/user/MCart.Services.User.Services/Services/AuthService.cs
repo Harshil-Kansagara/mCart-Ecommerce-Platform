@@ -419,7 +419,7 @@ namespace MCart.Services.User.Services
                 ["client_id"] = _twitterOptions.Value.ClientId,
                 ["redirect_uri"] = _twitterOptions.Value.CallbackUrl,
                 ["response_type"] = "code",
-                ["scope"] = "users.read tweet.read email",
+                ["scope"] = "users.read tweet.read email offline.access",
                 ["state"] = state,
                 ["code_challenge"] = codeChallenge,
                 ["code_challenge_method"] = "S256"
@@ -507,7 +507,9 @@ namespace MCart.Services.User.Services
                                 LastName = externalUser.LastName,
                                 Gender = Gender.Unknown,
                                 Status = UserStatus.Active,
-                                CreatedAt = DateTime.UtcNow
+                                CreatedAt = DateTime.UtcNow,
+                                TokenValidAfter = DateTime.UtcNow,
+                                PasswordHash = _passwordHasher.HashPassword(null!, Guid.NewGuid().ToString()) // Random hash since password is not used
                             };
 
                             await _userRepository.AddUserAsync(user);
