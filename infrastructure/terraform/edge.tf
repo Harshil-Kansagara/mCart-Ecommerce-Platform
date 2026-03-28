@@ -39,7 +39,7 @@ resource "google_compute_backend_service" "user_backend" {
   timeout_sec           = 30
 
   security_policy = google_compute_security_policy.mcart_waf.id
-  health_checks   = [google_compute_health_check.gke_health_check.id]
+  health_checks   = [google_compute_health_check.user_health_check.id]
 
   backend {
     group                 = google_compute_network_endpoint_group.mcart_user_neg.id
@@ -48,6 +48,7 @@ resource "google_compute_backend_service" "user_backend" {
   }
 }
 
+# Backend : GKE Product Service (via Standalone NEG)
 resource "google_compute_backend_service" "product_backend" {
   name                  = "mcart-product-backend"
   protocol              = "HTTP"
@@ -55,7 +56,7 @@ resource "google_compute_backend_service" "product_backend" {
   timeout_sec           = 30
 
   security_policy = google_compute_security_policy.mcart_waf.id
-  health_checks   = [google_compute_health_check.gke_health_check.id]
+  health_checks   = [google_compute_health_check.product_health_check.id]
 
   backend {
     group                 = google_compute_network_endpoint_group.mcart_product_neg.id
@@ -63,6 +64,8 @@ resource "google_compute_backend_service" "product_backend" {
     max_rate_per_endpoint = 1000
   }
 }
+
+
 
 # Backend C: Cloud Run Frontend (via Serverless NEG)
 resource "google_compute_backend_service" "frontend_backend" {
@@ -83,6 +86,22 @@ resource "google_compute_health_check" "gke_health_check" {
   http_health_check {
     port         = 8080
     request_path = "/health/ready"
+  }
+}
+
+resource "google_compute_health_check" "user_health_check" {
+  name = "mcart-user-health-check"
+  http_health_check {
+    port         = 8080
+    request_path = "/users/health/ready"
+  }
+}
+
+resource "google_compute_health_check" "product_health_check" {
+  name = "mcart-product-health-check"
+  http_health_check {
+    port         = 8080
+    request_path = "/products/health/ready"
   }
 }
 
