@@ -146,7 +146,12 @@ resource "mongodbatlas_database_user" "product_svc_user" {
 
   roles {
     role_name     = "readWrite"
-    database_name = "product_db"
+    database_name = "mcart_product_catalog_dev"
+  }
+
+  roles {
+    role_name     = "dbAdmin"
+    database_name = "mcart_product_catalog_dev"
   }
 }
 

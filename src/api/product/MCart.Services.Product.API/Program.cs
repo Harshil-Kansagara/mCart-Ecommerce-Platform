@@ -17,7 +17,6 @@ using MCart.Services.Product.Utils.Observability;
 using MCart.Services.Product.Web.API.Middleware;
 
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
@@ -133,13 +132,6 @@ builder.Services.AddOpenApi(options =>
 
 var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
-{
-    var initializer = scope.ServiceProvider.GetRequiredService<IIndexInitializer>();
-    // We run it as a synchronous block during startup to ensure safety
-    await initializer.InitializeIndexesAsync();
-}
-
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -181,11 +173,11 @@ app.MapHealthChecks("products/health/ready", new Microsoft.AspNetCore.Diagnostic
 using (var scope = app.Services.CreateScope())
 {
     var indexInitializer = scope.ServiceProvider.GetRequiredService<IIndexInitializer>();
-    indexInitializer.InitializeIndexesAsync().GetAwaiter().GetResult();
+    await indexInitializer.InitializeIndexesAsync();
 
     var seeder = scope.ServiceProvider.GetRequiredService<SeederService>();
-    seeder.SeedFromCsvAsync("Dataset/ProductDataset.csv").GetAwaiter().GetResult();
+    await seeder.SeedFromCsvAsync("Dataset/ProductDataset.csv");
 }
 #endregion
 
-app.Run();
+await app.RunAsync();
