@@ -16,6 +16,8 @@ export class ProductDetailComponent implements OnInit {
   product = signal<Product | undefined>(undefined);
   variants = signal<VariantSummary[]>([]);
   quantity = signal(1);
+  isLoading = signal(true);
+  hasError = signal(false);
 
   private route = inject(ActivatedRoute);
   private productService = inject(ProductService);
@@ -31,13 +33,20 @@ export class ProductDetailComponent implements OnInit {
   }
 
   loadProduct(id: string): void {
+    this.isLoading.set(true);
+    this.hasError.set(false);
     this.productService.getProductById(id).subscribe({
       next: (res) => {
         this.product.set(res.mainProduct);
         this.variants.set(res.availableVariants || []);
         this.quantity.set(1); // reset qty when switching variants
+        this.isLoading.set(false);
       },
-      error: (err) => console.error('Failed to load product detail', err),
+      error: (err) => {
+        console.error('Failed to load product detail', err);
+        this.hasError.set(true);
+        this.isLoading.set(false);
+      },
     });
   }
 

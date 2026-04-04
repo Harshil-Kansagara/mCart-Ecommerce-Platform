@@ -7,32 +7,12 @@
           <li>
             <a href="javascript:void(0)" class="active">English</a>
           </li>
-          <li>
-            <a href="javascript:void(0)">French</a>
-          </li>
         </ul>
       </div>
       <div id="currencies">
         <ul class="list-inline hidden-xs">
           <li>
-            <a href="javascript:void(0)" class="active">USD</a>
-          </li>
-          <li>
-            <a href="javascript:void(0)">EUR</a>
-          </li>
-        </ul>
-      </div>
-      <div id="top-contacts">
-        <ul class="list-inline">
-          <li class="hidden-xs">
-            <i class="icon-call-in"></i>
-            <span>+ 1 (800) 2364 332 23 16</span>
-          </li>
-          <li class="hidden-xs">
-            <a href="mailto:your@email.com">
-              <i class="icon-envelope"></i>
-              <span class="hidden-xs">your&#64;email.com</span>
-            </a>
+            <a href="javascript:void(0)" class="active">INR</a>
           </li>
         </ul>
       </div>
@@ -43,6 +23,18 @@
           <li class="btn-group">
             <a routerLink="/cart" class="pm_item visible-xs">
               <i class="icon-bag"></i> ({{ cartService.itemCount() }})
+            </a>
+          </li>
+          <li class="btn-group hidden-xs">
+            <a href="javascript:void(0)" class="pm_item" title="Compare">
+              <i class="icon-shuffle"></i>
+              <span class="hidden-sm hidden-xs">Compare</span>
+            </a>
+          </li>
+          <li class="btn-group hidden-xs">
+            <a href="javascript:void(0)" class="pm_item" title="Wishlist">
+              <i class="icon-heart"></i>
+              <span class="hidden-sm hidden-xs">Wishlist</span>
             </a>
           </li>
           @if (authService.isAuthenticated()) {
@@ -198,36 +190,27 @@
 <!-- header bar begin -->
 <div id="header-bar">
   <div class="container">
-    <div class="row">
-      <div id="header-logo" class="col-md-6 col-sm-12">
-        <a routerLink="/home">
-          <img
-            src="assets/images/logo.svg"
-            class="logo hidden-xs"
-            alt="Shop+"
+    <div class="hb-row">
+      <div class="hb-col hb-col--search">
+        <form action="/" method="post" class="hb-search">
+          <input
+            type="text"
+            name="search_query"
+            placeholder="Search"
+            class="hb-search__input"
+            autocomplete="off"
           />
-          <img
-            src="assets/images/logo.svg"
-            class="logo center-block visible-xs hidden-sm"
-            alt="Shop+"
-          />
-        </a>
-      </div>
-      <div class="col-md-3 top-search-box hidden-sm hidden-xs">
-        <form action="/" method="post">
-          <div class="required form-group">
-            <input
-              type="text"
-              name="search_query"
-              placeholder="Search"
-              class="placeholder-fix top-search"
-              autocomplete="off"
-            />
-            <button><i class="icon_search field-icon"></i></button>
-          </div>
+          <button type="submit" class="hb-search__btn">
+            <i class="icon_search"></i>
+          </button>
         </form>
       </div>
-      <div class="col-md-3 hidden-sm hidden-xs">
+      <div class="hb-col hb-col--logo">
+        <a routerLink="/home" class="hb-logo-link">
+          <img src="assets/images/logo.svg" alt="Shop+" class="hb-logo-img" />
+        </a>
+      </div>
+      <div class="hb-col hb-col--cart">
         <div id="shopping-cart-wrapper" class="dropdown">
           <a routerLink="/cart" class="shp-ca" data-toggle="dropdown">
             <div class="s-bag-1">
@@ -249,7 +232,6 @@
             class="dropdown-menu dropdown-menu-right larger text-left"
             role="menu"
           >
-            <!-- Simplified Cart Dropdown -->
             <div class="dd-wrapper">
               <div class="row no-gutter">
                 <div class="col-xs-6">

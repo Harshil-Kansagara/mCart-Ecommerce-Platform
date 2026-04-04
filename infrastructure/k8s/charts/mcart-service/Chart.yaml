@@ -1,6 +1,6 @@
 apiVersion: v2
 name: mcart-service
-description: Standardized Kubernetes blueprint for MCart .NET 10 & Node.js microservices.
+description: Standardized Kubernetes blueprint for MCart .NET 10 microservices.
 type: application
 
 # 1. Chart Version: Increments when you change INFRA logic (e.g., adding KEDA)

@@ -1,13 +1,14 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ProductCardComponent } from '../../Shared/Components/product-card/product-card.component';
 import { Observable } from 'rxjs';
-import { ProductService } from '@core/services';
+import { RouterLink } from '@angular/router';
 import { Product } from '@core/models';
+import { ProductCardComponent } from '@shared/Components/product-card/product-card.component';
+import { ProductService } from '@core/services';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, ProductCardComponent],
+  imports: [CommonModule, ProductCardComponent, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })

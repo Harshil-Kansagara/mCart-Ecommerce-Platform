@@ -1,4 +1,108 @@
 /* =============================================
+   Header Bar – three-column flexbox layout
+   ============================================= */
+.hb-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.hb-col {
+  flex: 1;
+
+  &.hb-col--search {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  &.hb-col--logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &.hb-col--cart {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    /* Override global float/block styles from legacy CSS */
+    #shopping-cart-wrapper {
+      float: none !important;
+      display: flex;
+      align-items: center;
+      margin-top: 0 !important;
+    }
+
+    .shp-ca {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 10px;
+      float: none !important;
+      margin-top: 0 !important;
+    }
+
+    .s-bag-1,
+    .s-cart-pan {
+      float: none !important;
+      display: flex;
+      align-items: center;
+    }
+  }
+}
+
+/* Logo image — always visible, no hidden-xs tricks */
+.hb-logo-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.hb-logo-img {
+  display: block !important;
+  height: 42px;
+  width: auto;
+  max-width: 180px;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Search form */
+.hb-search {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #fff;
+
+  &__input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 8px 12px;
+    font-size: 13px;
+    background: transparent;
+  }
+
+  &__btn {
+    border: none;
+    background: transparent;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #888;
+    font-size: 15px;
+
+    &:hover {
+      color: #333;
+    }
+  }
+}
+
+/* =============================================
    Account Dropdown – hover-triggered
    ============================================= */
 .account-dropdown-wrapper {

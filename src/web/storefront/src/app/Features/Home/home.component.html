@@ -1,223 +1,112 @@
-<div class="pg-body">
-  <section id="home1-slider">
-    <div class="home1-slider rslides-container loading">
-      <ul class="rslides">
-        <li
-          style="
-            display: block;
-            float: left;
-            position: relative;
-            opacity: 1;
-            z-index: 2;
-            transition: opacity 500ms ease-in-out;
-          "
-        >
-          <img src="assets/images/home-1/slides/1-bg.jpg" alt="" />
-          <div class="slider-container">
-            <div class="rslide-caption-1">
-              <span class="sc1-year">2016</span>
-              <span>Summer</span>
-              <span>Collection</span>
-            </div>
-            <div class="rslide-caption-2 hidden-xs">
-              UPGRADE YOUR STYLE WITS US ALL THE FASHION TRENDS YOU NEED THIS
-              SEASON FILL YOUR CLOSET RIGHT NOW
-            </div>
-            <button class="rslide-button-1 hidden-xs">
-              Go to the collection
-            </button>
-          </div>
-        </li>
-      </ul>
+<div class="home-page">
+  <!-- ══ HERO SLIDER ══════════════════════════════════════════════════ -->
+  <section class="hero-section">
+    <div
+      class="hero-slide"
+      style="
+        background-image: url(&quot;assets/images/home/slides/1-bg.jpg&quot;);
+      "
+    >
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-tag">2026</span>
+          <h1 class="hero-title">Summer<br />Collection</h1>
+          <p class="hero-subtitle hidden-xs">
+            Upgrade your style with all the fashion trends you need this season.
+            Fill your closet right now.
+          </p>
+          <a routerLink="/shop" class="hero-btn">Go to the Collection</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <div class="bottom-line">
+  <!-- ══ POPULAR PRODUCTS ═════════════════════════════════════════════ -->
+  <section class="products-section">
     <div class="container">
-      <div class="gap-30"></div>
-      <div class="row">
-        <div class="col-md-4 text-center">
-          <a href="javascript:void(0)" class="img-fade-hover"
-            ><img src="assets/images/home-1/banner-1.jpg" alt=""
-          /></a>
-          <div class="gap-30"></div>
+      <div class="section-header">
+        <h2 class="section-title">Popular Products</h2>
+        <div class="section-title-line"></div>
+      </div>
+      <div class="products-grid">
+        @for (product of popularProducts$ | async; track product.id) {
+          <div class="products-grid__item">
+            <app-product-card [product]="product"></app-product-card>
+          </div>
+        }
+      </div>
+      <div class="section-footer">
+        <a routerLink="/shop" class="view-all-btn">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES STRIP ═══════════════════════════════════════════════ -->
+  <section class="services-section">
+    <div class="container">
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-card__icon">
+            <i class="icon-like"></i>
+          </div>
+          <h3 class="service-card__title">Free Shipping</h3>
+          <p class="service-card__text">
+            On all orders above ₹999. Fast and reliable delivery to your
+            doorstep.
+          </p>
         </div>
-        <div class="col-md-4 text-center">
-          <a href="javascript:void(0)" class="img-fade-hover"
-            ><img src="assets/images/home-1/banner-2.jpg" alt=""
-          /></a>
-          <div class="gap-30"></div>
+        <div class="service-card">
+          <div class="service-card__icon">
+            <i class="icon_currency"></i>
+          </div>
+          <h3 class="service-card__title">Money Back Guarantee</h3>
+          <p class="service-card__text">
+            Not satisfied? Return within 30 days for a full, no-questions-asked
+            refund.
+          </p>
         </div>
-        <div class="col-md-4 text-center">
-          <a href="javascript:void(0)" class="img-fade-hover"
-            ><img src="assets/images/home-1/banner-3.jpg" alt=""
-          /></a>
-          <div class="gap-30"></div>
+        <div class="service-card">
+          <div class="service-card__icon">
+            <i class="icon-speedometer"></i>
+          </div>
+          <h3 class="service-card__title">Express Delivery</h3>
+          <p class="service-card__text">
+            Get your orders delivered in as little as 24 hours with express
+            shipping.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-card__icon">
+            <i class="icon-lock"></i>
+          </div>
+          <h3 class="service-card__title">Secure Payment</h3>
+          <p class="service-card__text">
+            Your payment information is always encrypted and 100% secure.
+          </p>
         </div>
       </div>
-      <div class="gap-30"></div>
     </div>
-  </div>
+  </section>
 
-  <div class="container">
-    <div class="gap-50"></div>
-    <div class="text-center">
-      <h2
-        class="title-type-1"
-        style="
-          font-size: 28px;
-          font-weight: 700;
-          margin-bottom: 20px;
-          text-transform: uppercase;
-        "
-      >
-        Popular Products
-      </h2>
-    </div>
-    <div class="products-list pl-carousel" style="margin-top: 20px">
-      <ul class="pl-pages">
-        <li class="active">
-          <div class="row">
-            @for (product of popularProducts$ | async; track product.id) {
-              <div class="col-md-4 col-sm-6 pl-item">
-                <app-product-card [product]="product"></app-product-card>
-              </div>
-            }
-          </div>
-        </li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="bottom-line">
+  <!-- ══ NEWSLETTER ═══════════════════════════════════════════════════ -->
+  <section class="newsletter-section">
     <div class="container">
-      <div class="gap-60"></div>
-      <div class="row">
-        <div class="col-sm-4">
-          <div class="services-item">
-            <p class="si-icon"><i class="icon-like"></i></p>
-            <h3 class="si-title">
-              <a href="javascript:void(0)">Free Shipping</a>
-            </h3>
-            <hr class="si-line" />
-            <p class="si-content">
-              Lorem ipsum dolor sit amet, adipisicing elit, sed do eiusmod
-              tempor enim ad minim nostrud exercitation ullamco consequat.
-            </p>
-          </div>
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <h3 class="newsletter-title">Subscribe to Our Newsletter</h3>
+          <p class="newsletter-subtitle">
+            Get the latest trends, deals and exclusive offers delivered to your
+            inbox.
+          </p>
         </div>
-        <div class="col-sm-4">
-          <div class="services-item">
-            <p class="si-icon"><i class="icon_currency"></i></p>
-            <h3 class="si-title">
-              <a href="javascript:void(0)">Back Guarantee</a>
-            </h3>
-            <hr class="si-line" />
-            <p class="si-content">
-              Lorem ipsum dolor sit amet, adipisicing elit, sed do eiusmod
-              tempor enim ad minim nostrud exercitation ullamco consequat.
-            </p>
-          </div>
-        </div>
-        <div class="col-sm-4">
-          <div class="services-item">
-            <p class="si-icon"><i class="icon-speedometer"></i></p>
-            <h3 class="si-title">
-              <a href="javascript:void(0)">Fastest Delivery</a>
-            </h3>
-            <hr class="si-line" />
-            <p class="si-content">
-              Lorem ipsum dolor sit amet, adipisicing elit, sed do eiusmod
-              tempor enim ad minim nostrud exercitation ullamco consequat.
-            </p>
-          </div>
-        </div>
-      </div>
-      <div class="gap-30"></div>
-    </div>
-  </div>
-
-  <div class="bottom-line">
-    <div class="container">
-      <div class="gap-60"></div>
-      <div class="row">
-        <div class="col-md-12 text-center">
-          <h3 class="title-type-1">FOLLOW US ON INSTAGRAM</h3>
-          <div class="gap-20"></div>
-          <div class="instagram-feed">
-            <!-- Placeholder for Instagram Feed -->
-            <ul class="list-inline">
-              <li>
-                <a href="javascript:void(0)"
-                  ><img
-                    src="assets/images/home-1/gallery/1.jpg"
-                    alt="Insta"
-                    style="width: 150px"
-                /></a>
-              </li>
-              <li>
-                <a href="javascript:void(0)"
-                  ><img
-                    src="assets/images/home-1/gallery/2.jpg"
-                    alt="Insta"
-                    style="width: 150px"
-                /></a>
-              </li>
-              <li>
-                <a href="javascript:void(0)"
-                  ><img
-                    src="assets/images/home-1/gallery/3.jpg"
-                    alt="Insta"
-                    style="width: 150px"
-                /></a>
-              </li>
-              <li>
-                <a href="javascript:void(0)"
-                  ><img
-                    src="assets/images/home-1/gallery/4.jpg"
-                    alt="Insta"
-                    style="width: 150px"
-                /></a>
-              </li>
-              <li>
-                <a href="javascript:void(0)"
-                  ><img
-                    src="assets/images/home-1/gallery/5.jpg"
-                    alt="Insta"
-                    style="width: 150px"
-                /></a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="gap-30"></div>
-    </div>
-  </div>
-
-  <section>
-    <div class="container">
-      <div class="gap-80"></div>
-      <div class="row subscribe">
-        <div class="col-md-6 col-sm-12">
-          <h3>
-            <span class="icon-envelope"></span>SUBSCRIBE FOR OUR NEWSLETTER
-          </h3>
-        </div>
-        <div class="col-md-6 col-sm-12">
-          <form action="/">
-            <div class="required form-group search col-sm-8 col-xs-12">
-              <input
-                type="text"
-                class="placeholder-fix"
-                placeholder="Enter your e-mail adress"
-              />
-            </div>
-            <div class="col-sm-4 col-xs-12">
-              <input type="submit" class="btn btn-sec-col" value="SUBSCRIBE" />
-            </div>
-          </form>
-        </div>
+        <form class="newsletter-form" action="/">
+          <input
+            type="email"
+            class="newsletter-input"
+            placeholder="Enter your email address"
+          />
+          <button type="submit" class="newsletter-btn">Subscribe</button>
+        </form>
       </div>
     </div>
   </section>

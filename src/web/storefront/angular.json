@@ -31,9 +31,6 @@
             ],
             "styles": [
               "src/assets/css/bootstrap.css",
-              "src/assets/font-face/helvetica.css",
-              "src/assets/css/vendor/validation-engine.css",
-              "src/assets/css/style.css",
               "src/assets/fonts/simple-line-icons.css",
               "src/assets/fonts/elegant-icons.css",
               "src/styles.scss",
@@ -113,9 +110,6 @@
             ],
             "styles": [
               "src/assets/css/bootstrap.css",
-              "src/assets/font-face/helvetica.css",
-              "src/assets/css/vendor/validation-engine.css",
-              "src/assets/css/style.css",
               "src/assets/fonts/simple-line-icons.css",
               "src/assets/fonts/elegant-icons.css",
               "src/styles.scss",

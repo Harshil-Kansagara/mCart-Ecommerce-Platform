@@ -67,6 +67,11 @@ export class ProductService {
   getPopularProducts() {
     return this.http
       .get<ApiResponse<ProductList>>(`${this.baseUrl}/popular`)
-      .pipe(map((res) => res.data.items));
+      .pipe(
+        map((res) => {
+          if (!res.data) return [];
+          return Array.isArray(res.data) ? res.data : res.data.items || [];
+        }),
+      );
   }
 }
