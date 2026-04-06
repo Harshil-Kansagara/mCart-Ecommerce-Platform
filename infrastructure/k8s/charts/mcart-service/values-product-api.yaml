@@ -47,7 +47,7 @@ config:
     Observability__ExportTraces: "true"
     Observability__ExportMetrics: "true"
     Observability__ExportLogs: "true"
-    Origin__FrontendLinks: "https://136.110.145.127.nip.io"
+    Origin__FrontendLinks: "https://34.117.59.1.nip.io"
     AllowedHosts: "*"
     Redis__DbIndex: 0
     Redis__Prefix: "prd:"
