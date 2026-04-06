@@ -127,7 +127,7 @@ resource "google_compute_url_map" "mcart_url_map" {
     default_service = google_compute_backend_service.frontend_backend.id
 
     path_rule {
-      paths   = ["/assets/*", "/images/*"]
+      paths   = ["/assets/products/*"]
       service = google_compute_backend_bucket.cdn_backend.id
     }
 
