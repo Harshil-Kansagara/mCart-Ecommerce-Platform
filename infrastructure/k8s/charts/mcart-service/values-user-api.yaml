@@ -51,9 +51,9 @@ config:
     Observability__ExportTraces: "true"
     Observability__ExportMetrics: "true"
     Observability__ExportLogs: "true"
-    Origin__FrontendLinks: "https://136.110.145.127.nip.io"
-    Authentication__Facebook__CallbackUrl: "https://136.110.145.127.nip.io/api/v1/auth/external-callback"
-    Authentication__Twitter__CallbackUrl: "https://136.110.145.127.nip.io/api/v1/auth/external-callback"
+    Origin__FrontendLinks: "https://34.117.59.1.nip.io"
+    Authentication__Facebook__CallbackUrl: "https://34.117.59.1.nip.io/api/v1/auth/external-callback"
+    Authentication__Twitter__CallbackUrl: "https://34.117.59.1.nip.io/api/v1/auth/external-callback"
 
 secrets:
   enabled: true
