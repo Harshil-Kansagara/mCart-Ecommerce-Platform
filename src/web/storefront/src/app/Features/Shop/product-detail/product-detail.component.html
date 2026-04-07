@@ -1,69 +1,50 @@
-<div class="pg-body">
+<div class="pd-page">
   <div class="container">
-    <div class="gap-70 hidden-xs"></div>
-
-    <!-- Main Product Area -->
+    <!-- ── Loading State ─────────────────────────────────────── -->
     @if (isLoading()) {
-      <div class="text-center" style="padding: 50px 0">
-        <i
-          class="fa fa-spinner fa-spin"
-          style="font-size: 24px; margin-bottom: 15px"
-        ></i>
-        <p>Loading product details...</p>
+      <div class="pd-loading">
+        <div class="pd-loading__spinner"></div>
+        <p>Loading product details…</p>
       </div>
-    } @else if (hasError() || !product()) {
-      <div class="alert alert-warning text-center" style="margin-top: 20px">
-        <i
-          class="icon-info"
-          style="font-size: 24px; vertical-align: middle; margin-right: 10px"
-        ></i>
-        <span style="font-size: 16px; vertical-align: middle"
-          >Product not found.</span
-        >
+    }
+
+    <!-- ── Error State ───────────────────────────────────────── -->
+    @else if (hasError() || !product()) {
+      <div class="pd-error">
+        <i class="icon-info"></i>
+        <p>Product not found.</p>
       </div>
-    } @else {
-      <!-- p logic requires casting to the guaranteed non-null value since we passed !product() check above -->
+    }
+
+    <!-- ── Product Detail ────────────────────────────────────── -->
+    @else {
       @if (product(); as p) {
-        <div class="row product-detail-view">
-          <!-- Left Column: Image -->
-          <div class="col-md-6 col-sm-12">
-            <div class="product-main-image text-center">
-              <img
-                [src]="environment.cdnUrl + p.thumbnailUrl"
-                [alt]="p.title"
-                class="img-responsive"
-                style="max-height: 500px; display: inline-block"
-              />
+        <div class="pd-layout">
+          <!-- LEFT: Image panel -->
+          <div class="pd-gallery">
+            <div class="zoom-wrapper">
+              <div class="zoom-container">
+                <img [src]="p.thumbnailUrl" [alt]="p.title" class="zoom-img" />
+                <div class="zoom-lens"></div>
+              </div>
+              <span class="zoom-hint">Hover to zoom</span>
             </div>
 
-            <!-- Variants Selection Grid -->
+            <!-- Variant thumbnails -->
             @if (variants().length > 0) {
-              <div
-                class="variants-gallery"
-                style="margin-top: 20px; text-align: left"
-              >
-                <h4 style="font-size: 14px; text-transform: uppercase">
-                  Available Variants
-                </h4>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap">
+              <div class="pd-variants">
+                <p class="pd-variants__label">Available Variants</p>
+                <div class="pd-variants__grid">
                   @for (variant of variants(); track variant.id) {
                     <a
                       [routerLink]="['/product', variant.id]"
                       [title]="variant.displayValue"
-                      style="
-                        border: 2px solid #ddd;
-                        padding: 2px;
-                        border-radius: 4px;
-                        display: block;
-                      "
-                      [style.border-color]="
-                        variant.id === p.id ? '#c0392b' : '#ddd'
-                      "
+                      class="pd-variants__swatch"
+                      [class.pd-variants__swatch--active]="variant.id === p.id"
                     >
                       <img
                         [src]="variant.thumbnailUrl"
                         [alt]="variant.displayValue"
-                        style="width: 60px; height: 60px; object-fit: cover"
                       />
                     </a>
                   }
@@ -72,110 +53,85 @@
             }
           </div>
 
-          <!-- Right Column: Details -->
-          <div class="col-md-6 col-sm-12">
-            <div class="product-info-block">
-              <h2 class="product-title title-type-1">{{ p.title }}</h2>
+          <!-- RIGHT: Info panel -->
+          <div class="pd-info">
+            <!-- Title & Price -->
+            <h1 class="pd-info__title">{{ p.title }}</h1>
 
-              <div class="product-price">
-                <span
-                  class="price-new text-primary"
-                  style="font-size: 24px; font-weight: bold"
-                  >₹{{ p.price | number }}</span
-                >
-              </div>
+            <div class="pd-info__price-row">
+              <span class="pd-info__price">₹{{ p.price | number }}</span>
+              <span class="pd-info__badge">In Stock</span>
+            </div>
 
-              <div class="product-rating" style="margin: 15px 0">
-                <span class="stars-rating"><span class="stars"></span></span>
-                <span class="text-muted">(0 reviews)</span>
-              </div>
+            <!-- Rating -->
+            <div class="pd-info__rating">
+              <span class="stars-rating"><span class="stars"></span></span>
+              <span class="pd-info__reviews">0 reviews</span>
+            </div>
 
-              <div class="product-description" style="margin-bottom: 25px">
-                <p>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                  do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                </p>
-              </div>
+            <div class="pd-info__divider"></div>
 
-              <div class="product-options">
-                <!-- Dynamic Specs Renderer -->
+            <!-- Description -->
+            <p class="pd-info__desc">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </p>
+
+            <!-- Specs Table -->
+            @if (p.specs && p.specs.length > 0) {
+              <div class="pd-specs">
                 @for (spec of p.specs; track spec.k) {
-                  <div class="form-group row" style="margin-bottom: 12px">
-                    <span
-                      class="col-sm-3 col-form-label"
-                      style="font-weight: 600"
-                      >{{ spec.k }}</span
-                    >
-                    <div class="col-sm-9" style="padding-top: 7px">
+                  <div class="pd-specs__row">
+                    <span class="pd-specs__key">{{ spec.k }}</span>
+                    <span class="pd-specs__val">
                       @if (
                         spec.k.toLowerCase() === "color" &&
                         spec.v.startsWith("#")
                       ) {
                         <span
-                          style="
-                            display: inline-block;
-                            width: 20px;
-                            height: 20px;
-                            border: 1px solid #ccc;
-                            border-radius: 50%;
-                          "
+                          class="pd-specs__color-dot"
                           [style.background]="spec.v"
                           [title]="spec.v"
                         ></span>
                       } @else {
-                        <span style="color: #666">{{ spec.v }}</span>
+                        {{ spec.v }}
                       }
-                    </div>
+                    </span>
                   </div>
                 }
+              </div>
+            }
 
-                <!-- Quantity & Add to Cart -->
-                <div class="form-group row">
-                  <span class="col-sm-3 col-form-label">Quantity</span>
-                  <div class="col-sm-9">
-                    <div
-                      class="qty-changer"
-                      style="display: flex; align-items: center; gap: 10px"
-                    >
-                      <button
-                        class="btn btn-default btn-sm"
-                        (click)="decrementQty()"
-                      >
-                        -
-                      </button>
-                      <span
-                        class="qty-val"
-                        style="font-weight: bold; font-size: 16px"
-                        >{{ quantity() }}</span
-                      >
-                      <button
-                        class="btn btn-default btn-sm"
-                        (click)="incrementQty()"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-                </div>
+            <div class="pd-info__divider"></div>
 
-                <div class="action-buttons" style="margin-top: 20px">
-                  <button class="btn btn-primary btn-lg" (click)="addToCart()">
-                    <i class="icon-bag"></i> Add to Cart
-                  </button>
-                  <button
-                    class="btn btn-default btn-lg"
-                    style="margin-left: 10px"
-                  >
-                    <i class="icon-heart"></i>
-                  </button>
-                </div>
+            <!-- Quantity + Actions -->
+            <div class="pd-actions">
+              <div class="pd-qty">
+                <button
+                  class="pd-qty__btn"
+                  (click)="decrementQty()"
+                  [disabled]="quantity() <= 1"
+                >
+                  −
+                </button>
+                <span class="pd-qty__val">{{ quantity() }}</span>
+                <button class="pd-qty__btn" (click)="incrementQty()">+</button>
+              </div>
+
+              <div class="pd-cta">
+                <button class="pd-cta__add" (click)="addToCart()">
+                  <i class="icon-bag"></i> Add to Cart
+                </button>
+                <button class="pd-cta__wish" title="Add to Wishlist">
+                  <i class="icon-heart"></i>
+                </button>
               </div>
             </div>
           </div>
+          <!-- /pd-info -->
         </div>
+        <!-- /pd-layout -->
       }
     }
-
-    <div class="gap-70"></div>
   </div>
 </div>
