@@ -25,6 +25,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.JsonWebTokens;
 
 namespace MCart.Services.User.Services
 {
@@ -218,7 +219,7 @@ namespace MCart.Services.User.Services
                     return ServiceResult<AuthResponseDto>.Failure("Invalid session.");
                 }
 
-                var userIdClaim = principal.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                var userIdClaim = principal.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
                 if (!Guid.TryParse(userIdClaim, out var userId))
                 {
                     return ServiceResult<AuthResponseDto>.Failure("Invalid token claims.");
