@@ -16,6 +16,7 @@ resource "google_cloud_run_v2_service" "storefront" {
   lifecycle {
     ignore_changes = [
       template[0].containers[0].image,
+      template[0].containers[0].ports[0].container_port,
       labels,
       template[0].labels,
       template[0].annotations,
