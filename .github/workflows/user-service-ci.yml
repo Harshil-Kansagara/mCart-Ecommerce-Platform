@@ -9,6 +9,7 @@ on:
       - "src/api/user/**"
       - ".github/workflows/user-service-ci.yml"
       - ".github/workflows/_dotnet-ci-template.yml"
+      - "infrastructure/k8s/charts/mcart-service/values-user-api.yaml"
   pull_request:
     branches:
       - "master"
